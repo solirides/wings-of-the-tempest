@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdustdldfprfy"]
+
+[ext_resource type="PackedScene" uid="uid://v2mg14nh802o" path="res://assets/models/parasol.glb" id="1_61beu"]
+
+[node name="parasol" unique_id=1906026524 instance=ExtResource("1_61beu")]
+
+[node name="Parasol" parent="." index="0" unique_id=180104247]
+transform = Transform3D(0.06, 0, 0, 0, 2, 0, 0, 0, 0.06, 0, 0.10199817, 0)
