@@ -234,9 +234,12 @@ func spinning(center: Vector3, neighbors: Array) -> Vector3:
 #This is WHERE THE MAGIC BEGINS, NO MORE CALCULATING BORING ASS VECTOR SHITS!!!!!!!!!
 
 func apply_soft_collision(delta: float):
+	var base_inertia = 2.0
 	properties.speed.remove_modifier("soft_collision")
-	var modifier = StatModifier.new("soft_collision", 1.0 / (soft_collision_factor + 1))
+	var modifier = StatModifier.new("soft_collision", base_inertia / (soft_collision_factor + base_inertia))
 	properties.speed.add_modifier(modifier)
+	#print(1.0 / (soft_collision_factor + 1))
+	#print(soft_collision_factor)
 
 func boid_movement(delta: float):
 	# Disable this for now. Ideally we can make the boids stay on screen by changing the camera behavior instead of the boid behavior.
