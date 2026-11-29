@@ -4,6 +4,10 @@ class_name Landing
 enum STATE {FLYING, LANDING, LANDED, RISING}
 enum landedSTATE {MOVE, STOP}
 
+# Multiplier for additional speed gained from swooping. Zero means no horizontal speed change.
+@export var landing_speed_mult:float = 0.75
+@export var rising_speed_mult:float = 0.3
+
 var current_state : STATE = STATE.FLYING
 var groundedState : landedSTATE = landedSTATE.MOVE
 @onready var boid : Boid = get_parent()
@@ -20,8 +24,9 @@ func _physics_process(delta: float) -> void:
 		BoidProperties.FLOCK_STATE.FLYING:
 			if last_flock_state == BoidProperties.FLOCK_STATE.SWOOPING:
 				# TODO: replace with StatModifier
-				boid.properties.speed.value = 15
-				boid.properties.min_speed.value = 5
+				
+				#boid.properties.speed.value = 15
+				#boid.properties.min_speed.value = 5
 				current_state = STATE.RISING
 		BoidProperties.FLOCK_STATE.SWOOPING:
 			if last_flock_state == BoidProperties.FLOCK_STATE.FLYING:
@@ -54,8 +59,9 @@ func landing(delta: float) -> void:
 	var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
 	boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
 	
+	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z 
-	boid.global_position += forward_dir * boid.properties.speed.value * delta
+	boid.global_position += forward_dir * boid.properties.speed.value * landing_speed_mult * delta
 	
 	var terrain_height = touch_grass() 
 	if boid.global_position.y <= (terrain_height + 0.1):
@@ -68,8 +74,9 @@ func rising(delta: float) -> void:
 	var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), target_pitch_rad)
 	global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
 	
+	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z
-	boid.global_position += forward_dir * boid.properties.speed.value * delta
+	boid.global_position += forward_dir * boid.properties.speed.value * rising_speed_mult * delta
 	boid.global_position.y += boid.properties.speed.value * 0.5 * delta
 	
 	if boid.global_position.y >= boid.properties.flockMaxHeight:
@@ -84,17 +91,24 @@ func landed(delta: float) -> void:
 	match groundedState:
 		landedSTATE.MOVE:
 			if boid.global_position.distance_to(boid.flock.flock_goal) > 5:
-				boid.properties.speed.value = 1
-				boid.properties.min_speed.value = 0.1
+				pass
+				# disable for now
+				# replace with StatModifier if this functionality is needed
+				#boid.properties.speed.value = 1
+				#boid.properties.min_speed.value = 0.1
 			else:
 				groundedState = landedSTATE.STOP
 		landedSTATE.STOP:
 			if not is_any_boid_near_goal() :
 				groundedState = landedSTATE.MOVE
 			elif boid.global_position.distance_to(boid.flock.flock_goal) < 5 or stopped_boid_neighbors():
-				boid.properties.speed.value = 0
-				boid.properties.min_speed.value = 0
-				boid.move_direction = Vector3.ZERO
+				# disable for now
+				# replace with StatModifier if this functionality is needed
+				#boid.properties.speed.value = 0
+				#boid.properties.min_speed.value = 0
+				# move_direction was removed from boid.gd
+				# we might not need stop functionality
+				#boid.move_direction = Vector3.ZERO
 				boid.linear_velocity = Vector3.ZERO
 			else:
 				groundedState = landedSTATE.MOVE
