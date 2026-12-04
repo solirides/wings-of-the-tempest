@@ -16,6 +16,8 @@
 [ext_resource type="FontFile" uid="uid://cmchjctewv1kf" path="res://assets/fonts/Overlock/Overlock-Regular.ttf" id="11_vnpsp"]
 [ext_resource type="Script" uid="uid://dj2e77eb1bmrp" path="res://scenes/main_menu/bobbing_animation.gd" id="12_4ujhu"]
 [ext_resource type="FontFile" uid="uid://dty6ddeqe5y2d" path="res://assets/fonts/Ephesis-Regular.ttf" id="15_4ujhu"]
+[ext_resource type="Texture2D" uid="uid://c3ydq35wp3wfx" path="res://assets/textures/UI/options_button_texture.png" id="16_xac7c"]
+[ext_resource type="Texture2D" uid="uid://cviml1s14l7j6" path="res://assets/textures/UI/options_button_texture_hover.png" id="17_0m3cs"]
 [ext_resource type="PackedScene" uid="uid://3awdp2johxrd" path="res://modules/hud/options_menu.tscn" id="17_a1gy5"]
 
 [sub_resource type="Environment" id="Environment_6lmcw"]
@@ -96,6 +98,12 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_6lmcw"]
 gradient = SubResource("Gradient_uqeha")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_et76a"]
+texture = ExtResource("16_xac7c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pat6u"]
+texture = ExtResource("17_0m3cs")
 
 [sub_resource type="LabelSettings" id="LabelSettings_6lmcw"]
 font = ExtResource("15_4ujhu")
@@ -301,7 +309,10 @@ text = "Start"
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("5_wem23")
-text = "Options"
+theme_override_styles/normal = SubResource("StyleBoxTexture_et76a")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pat6u")
+text = "
+"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1360772920]
 custom_minimum_size = Vector2(200, 0)
