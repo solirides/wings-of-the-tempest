@@ -159,6 +159,9 @@ func _set_direction_hint_XP() -> void:
 func _set_direction_hint_XN() -> void:
 	%DirectionHintPlane.rotation.y = PI/2;
 
+func _set_test_seed( value: int ) -> void:
+	terrain_seed = value;
+
 
 
 func _new_library() -> void:
