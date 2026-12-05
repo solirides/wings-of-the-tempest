@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwdtdb2543c08"
-path.s3tc="res://.godot/imported/test_terrain.png-f7bb0ce8e4ab31424899e97c9170602d.s3tc.ctex"
+uid="uid://cxb7ifrualbmu"
+path.s3tc="res://.godot/imported/temp_sand.png-37a0dae8ba7e08f4405c4b334dd148c5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://modules/terrain/test assets/test_terrain.png"
-dest_files=["res://.godot/imported/test_terrain.png-f7bb0ce8e4ab31424899e97c9170602d.s3tc.ctex"]
+source_file="res://assets/textures/temp_sand.png"
+dest_files=["res://.godot/imported/temp_sand.png-37a0dae8ba7e08f4405c4b334dd148c5.s3tc.ctex"]
 
 [params]
 
