@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bajkixts3das8"]
 
-[ext_resource type="Script" uid="uid://dufn4rm7nr7vc" path="res://modules/objects/prompt.gd" id="1_ijonh"]
+[ext_resource type="Script" uid="uid://dufn4rm7nr7vc" path="res://modules/objects/prompt/prompt.gd" id="1_ijonh"]
 
 [node name="Prompt" type="Label3D" unique_id=1549290777]
 billboard = 1

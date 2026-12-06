@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://bvlvb212aqggw"]
 
 [ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="1_3mvxq"]
-[ext_resource type="PackedScene" uid="uid://bajkixts3das8" path="res://modules/objects/prompt.tscn" id="1_12hsa"]
+[ext_resource type="PackedScene" uid="uid://bajkixts3das8" path="res://modules/objects/prompt/prompt.tscn" id="1_12hsa"]
 
 [resource]
 script = ExtResource("1_3mvxq")
