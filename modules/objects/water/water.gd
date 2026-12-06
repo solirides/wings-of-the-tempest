@@ -4,5 +4,7 @@ func _ready() -> void:
 	var chunk = Chunk.get_chunk_containing_global_position( global_position );
 	if chunk:
 		var size = chunk.get_global_size();
-		%Mesh.mesh.size = Vector2( size.x, size.y );
+		%Mesh.mesh.size = Vector2( size.x, size.z );
 		%Mesh.mesh.center_offset = size * Vector3( 0.5, 0, 0.5 );
+		%Mesh.mesh.subdivide_width = max( 0, size.x - 1 );
+		%Mesh.mesh.subdivide_depth = max( 0, size.y - 1 );
