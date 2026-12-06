@@ -237,7 +237,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 132)
 [node name="Flock" parent="." unique_id=1876045196 node_paths=PackedStringArray("camera_controller") instance=ExtResource("7_bahl2")]
 camera_controller = NodePath("../Camera")
 starve_rate = 0.04
-water_depletion_rate = 2.0
+water_depletion_rate = 4.0
 swooping_water_muliplier = 8.0
 boid_properties = SubResource("Resource_otekq")
 
