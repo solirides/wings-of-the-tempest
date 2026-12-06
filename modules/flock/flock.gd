@@ -109,11 +109,15 @@ func handle_repel_request(state: bool = (boid_properties.flock_state != BoidProp
 	print("I'm changing scatter states")
 
 func handle_swoop_request(should_swoop: bool) -> void:
-	var is_flying: bool = (boid_properties.flock_state == BoidProperties.FLOCK_STATE.FLYING)
+	var is_flying: bool = (boid_properties.flock_state == BoidProperties.FLOCK_STATE.FLYING || 
+		boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING )
 	
 	if should_swoop:
 		if !is_flying:
 			return
+		if boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
+			# disable scattering before swooping
+			handle_repel_request(false)
 		print("The boids are supposed to land now.")
 		Audio.play_sfx_track("swoop")
 		Global.camera.shaders.change_vignette_color(Color(0,0,0,1))
