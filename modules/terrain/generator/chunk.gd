@@ -126,7 +126,7 @@ func create_heightmap_mesh( this_heightmap: Array3D, resolution: float ) -> void
 	heightmap_mesh_instance.set_deferred( "mesh", mesh );
 
 ## Create objects for this chunk based on a list of objects and vectors
-func create_objects( objects: Array[ ChunkObjectData ], mirror_x: bool, mirror_z: bool ) -> void:
+func create_objects( objects: Array[ ChunkObjectData ], chunk_sampler: ChunkTerrainSampler, mirror_x: bool, mirror_z: bool ) -> void:
 	
 	for object_data: ChunkObjectData in objects:
 		
@@ -142,7 +142,7 @@ func create_objects( objects: Array[ ChunkObjectData ], mirror_x: bool, mirror_z
 			object_node.set( property, object_data.object.property_overrides[ property ] );
 		
 		# Set scene position
-		object_node.position = get_position_of_object( object_data, mirror_x, mirror_z );
+		object_node.position = get_position_of_object( object_data, chunk_sampler, mirror_x, mirror_z );
 		
 		# Add to chunk
 		add_child( object_node );
@@ -152,10 +152,14 @@ func randomize_objects( objects: Array[ ChunkObjectData ], state: ChunkGenState 
 	return objects.filter( func( object_data ): return state.get_seeded_float() <= object_data.spawn_chance );
 
 ## Get the position at which the object would be placed on this chunk
-func get_position_of_object( object_data: ChunkObjectData, mirror_x: bool, mirror_z: bool ) -> Vector3:
+func get_position_of_object( object_data: ChunkObjectData, chunk_sampler: ChunkTerrainSampler, mirror_x: bool, mirror_z: bool ) -> Vector3:
 	
 	# Initial coords
 	var object_pos: = object_data.position;
+	
+	# Wiggle
+	@warning_ignore("integer_division")
+	object_pos[ chunk_sampler.get_minor_axis() / 2 ] += chunk_sampler.get_deviation_on_minor_axis( Vector3( object_pos.x, 0, object_pos.y ) );
 	
 	# Flip x axis if necessary
 	if mirror_x:
@@ -169,7 +173,7 @@ func get_position_of_object( object_data: ChunkObjectData, mirror_x: bool, mirro
 	var height: float = object_data.object.height_offset;
 	
 	# Snap offset
-	if object_data.object.height_mode == ChunkObject.HeightMode.SNAP and contains_coordinates( object_data.position ):
+	if object_data.object.height_mode == ChunkObject.HeightMode.SNAP and contains_coordinates( object_pos ):
 		height += get_height( heightmap_terrain, object_pos );
 	
 	# Boid offset
@@ -178,7 +182,6 @@ func get_position_of_object( object_data: ChunkObjectData, mirror_x: bool, mirro
 	
 	# Construct position
 	return Vector3( object_pos.x, height, object_pos.y );
-
 
 
 
@@ -204,7 +207,7 @@ func create( definition: ChunkDefinition, state: ChunkGenState, consistency_mode
 	
 	# Create objects
 	var objects: = definition.get_objects();
-	create_objects( objects if consistency_mode else randomize_objects( objects, state ), mirror_x, mirror_z );
+	create_objects( objects if consistency_mode else randomize_objects( objects, state ), state.chunk_sampler, mirror_x, mirror_z );
 	
 	# Create mesh
 	create_terrain_mesh( terrain_data );
