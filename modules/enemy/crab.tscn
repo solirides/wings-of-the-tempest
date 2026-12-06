@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://c5uasawpupc1t"]
 
 [ext_resource type="Script" uid="uid://biw4eq3jmn6ux" path="res://modules/enemy/crab.gd" id="1_ke0mh"]
-[ext_resource type="PackedScene" uid="uid://bhdnwxr2ghucr" path="res://assets/models/crab.glb" id="2_xnelc"]
+[ext_resource type="PackedScene" uid="uid://b0n1lgffucbtp" path="res://assets/models/crab_v2.3.glb" id="2_pkov7"]
+[ext_resource type="Script" uid="uid://bgp22fpuqmd8c" path="res://modules/enemy/crab_animation.gd" id="3_qdu05"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_6olrb"]
 size = Vector3(1, 0.4, 0.7)
@@ -23,7 +24,39 @@ movement_speed = 1.5
 visible = false
 mesh = SubResource("BoxMesh_6olrb")
 
-[node name="crab" parent="." unique_id=1566727593 instance=ExtResource("2_xnelc")]
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1577416096]
 shape = SubResource("BoxShape3D_6lmcw")
+
+[node name="Crab" parent="." unique_id=427689103 instance=ExtResource("2_pkov7")]
+script = ExtResource("3_qdu05")
+
+[node name="Skeleton3D" parent="Crab/Armature" parent_id_path=PackedInt32Array(427689103, 2015955286) index="0" unique_id=1042720322]
+bones/0/rotation = Quaternion(0.7071068, -2.2197248e-07, -2.2197248e-07, 0.7071068)
+bones/1/position = Vector3(0.34725624, -0.016878689, -0.34833542)
+bones/1/rotation = Quaternion(-0.09151173, 0.24742787, -0.7515283, 0.6046572)
+bones/2/rotation = Quaternion(-0.24196532, -0.62566525, -0.41232634, 0.61642754)
+bones/3/position = Vector3(-0.34725627, -0.016878711, -0.34833542)
+bones/3/rotation = Quaternion(-0.6051929, 0.64738286, -0.45487455, -0.08789881)
+bones/4/rotation = Quaternion(0.32660288, -0.028539836, -0.34912845, 0.87785274)
+bones/5/position = Vector3(0.57959604, -0.00070773356, -0.017438062)
+bones/6/rotation = Quaternion(-0.46477216, -0.2548857, 0.08118859, 0.8440549)
+bones/7/position = Vector3(-0.579596, -0.00070772425, -0.017438056)
+bones/7/rotation = Quaternion(0.69403726, -0.5751855, 0.36001894, 0.24054182)
+bones/8/rotation = Quaternion(0.34607852, 0.04815751, -0.32067803, 0.8803841)
+bones/9/position = Vector3(0.12955108, 0.007911843, 0.21821792)
+bones/9/rotation = Quaternion(0.8048089, 0.28021297, -0.1971039, 0.48467866)
+bones/10/rotation = Quaternion(0.31836787, 0.2501768, 0.1801107, 0.89644504)
+bones/11/position = Vector3(-0.1295511, 0.007911859, 0.21821794)
+bones/11/rotation = Quaternion(0.815115, -0.3085678, 0.14884599, 0.46713877)
+bones/12/rotation = Quaternion(0.32484606, -0.107559256, -0.16814572, 0.9244637)
+bones/13/position = Vector3(0.5640749, 0.11963237, 0.36736837)
+bones/14/rotation = Quaternion(0.28256345, 0.2309243, -0.18113014, 0.913249)
+bones/16/rotation = Quaternion(-0.04236517, 0.028609548, 0.61118895, 0.7898321)
+bones/18/position = Vector3(-0.56407493, 0.11963233, 0.36736837)
+bones/18/rotation = Quaternion(0.7312324, -0.17406459, 0.1092445, 0.65043557)
+bones/19/rotation = Quaternion(0.29370162, -0.15667462, 0.16244863, 0.9288718)
+bones/20/rotation = Quaternion(-0.68733704, -0.05536587, -0.41504043, 0.5935013)
+bones/21/rotation = Quaternion(0.014192778, 0.031930167, -0.6124911, 0.78970486)
+bones/22/rotation = Quaternion(-0.37509945, -0.15469308, -0.29833624, 0.86392474)
+
+[editable path="Crab"]

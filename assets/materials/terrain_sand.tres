@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4jrl52kfo77w"]
+
+[ext_resource type="Shader" uid="uid://dndkrk8ruc3md" path="res://assets/materials/terrain_triplanar_map.gdshader" id="1_fmkls"]
+[ext_resource type="Texture2D" uid="uid://cxb7ifrualbmu" path="res://assets/textures/temp_sand.png" id="2_fmkls"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fmkls")
+shader_parameter/tex = ExtResource("2_fmkls")
+shader_parameter/tex_region = Vector4(0, 0, 1, 1)
+shader_parameter/tex_scale = Vector2(2, 2)

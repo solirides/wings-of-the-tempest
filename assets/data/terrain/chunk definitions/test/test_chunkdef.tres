@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://3llo33vouqwo"]
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://dj2yy5ltbj4bb"]
 
 [ext_resource type="Script" uid="uid://bh87rke3owanb" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_140yy"]
 [ext_resource type="Script" uid="uid://cks7psb1tg0ob" path="res://modules/terrain/generator/chunk_definition.gd" id="1_abwy3"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://sitgty6pf62p" path="res://assets/data/terrain/objects/tree_cluster_medium.tres" id="7_m11ai"]
 [ext_resource type="Resource" uid="uid://c6da3wdxmqwcm" path="res://assets/data/terrain/objects/tree_cluster_small.tres" id="8_wf370"]
 [ext_resource type="Resource" uid="uid://cugras5u8c2ht" path="res://assets/data/terrain/objects/tree_cluster_large.tres" id="9_g4s22"]
+[ext_resource type="Resource" uid="uid://bvlvb212aqggw" path="res://assets/data/terrain/objects/prompt.tres" id="10_itlrj"]
 
 [sub_resource type="Resource" id="Resource_3glkb"]
 script = ExtResource("1_140yy")
@@ -56,10 +57,14 @@ script = ExtResource("1_140yy")
 object = ExtResource("9_g4s22")
 position = Vector2(40, 64)
 
+[sub_resource type="Resource" id="Resource_0d7ph"]
+script = ExtResource("1_140yy")
+object = ExtResource("10_itlrj")
+
 [resource]
 script = ExtResource("1_abwy3")
 terrain_size = Vector3i(16, 16, 16)
 terrain_scale = Vector3(4, 1, 4)
 terrain_decorator_height = 6
 terrain_accessible_height = 8
-objects = Array[ExtResource("1_140yy")]([SubResource("Resource_3glkb"), SubResource("Resource_8d2mh"), SubResource("Resource_g24jr"), SubResource("Resource_wn1sa"), SubResource("Resource_m11ai"), SubResource("Resource_wf370"), SubResource("Resource_g4s22"), SubResource("Resource_itlrj")])
+objects = Array[ExtResource("1_140yy")]([SubResource("Resource_3glkb"), SubResource("Resource_8d2mh"), SubResource("Resource_g24jr"), SubResource("Resource_wn1sa"), SubResource("Resource_m11ai"), SubResource("Resource_wf370"), SubResource("Resource_g4s22"), SubResource("Resource_itlrj"), SubResource("Resource_0d7ph")])

@@ -57,10 +57,12 @@ func _on_game_paused(paused: bool) -> void:
 func show_end_screen():
 	end_screen.update_stats()
 	end_screen.visible = true
+	menu_backdrop.visible = true
 
 func show_game_over_screen():
 	# TODO: ADD STATS TO THE SCREEN
 	game_over_screen.visible = true
+	menu_backdrop.visible = true
 
 func update_debug_info():
 	$DebugInfo.text = ""

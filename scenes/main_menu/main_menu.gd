@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 
 func _on_start_pressed() -> void:
 	Audio.play_sfx_track("test_sound_1")
-	Global.start_scene_change("res://scenes/level_1/level_1.tscn")
+	Global.start_scene_change("res://scenes/levels/level_1.tscn")
 
 
 func _on_quit_pressed() -> void:

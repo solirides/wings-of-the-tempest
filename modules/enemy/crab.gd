@@ -19,8 +19,8 @@ extends Enemy # Controls crab.tscn
 # Tallest ledge the crab can walk up or down
 @export var step_height: float = 1.0
 
-# The crab's body, swap in the 3D model here later
-@onready var body: Node3D = $Body
+# The crab's 3D model
+@onready var body: Node3D = $Crab
 
 # Where the crab spawned
 var home: Vector3
@@ -158,9 +158,15 @@ func scuttle_toward(point: Vector3, speed: float, delta: float) -> bool:
 		if is_nan(ground_y) or absf(ground_y - global_position.y) > step_height:
 			return true
 		next.y = ground_y
+	
+	# Still moving
 	global_position = next
 	# Face sideways so it walks like a crab
 	look_at(global_position + dir.cross(Vector3.UP), Vector3.UP)
+	
+	# Play animation
+	body.play_anim("Walk")
+	
 	return false
 
 func ground_height_at(point: Vector3) -> float:
