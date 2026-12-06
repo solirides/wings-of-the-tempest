@@ -5,11 +5,13 @@ class_name ChunkTerrainSamplerBar
 @export var wiggle_noise: Noise;
 
 @export_group( "Bar", "bar" )
-@export_enum( "X:0", "Z:2" ) var bar_axis: int;
 @export var bar_deviation: float;
 @export var bar_dropoff: float = 1;
 
 
+
+func get_deviation_on_minor_axis( voxel: Vector3 ) -> float:
+	return bar_deviation * wiggle_noise.get_noise_1d( voxel[ get_major_axis() ] );
 
 func set_seed( new_seed: int ) -> void:
 	base_noise.seed = new_seed;
@@ -18,4 +20,4 @@ func set_seed( new_seed: int ) -> void:
 func sample( voxel: Vector3i, max_height: float ) -> float:
 	return ( base_noise.get_noise_2d( voxel.x, voxel.z ) * 0.5 + 0.5 ) \
 		* max_height - voxel.y \
-		- pow( ( voxel[ 2 - bar_axis ] ) * bar_dropoff + bar_deviation * wiggle_noise.get_noise_1d( voxel[ bar_axis ] ), 2 );
+		- pow( ( voxel[ get_minor_axis() ] ) * bar_dropoff - get_deviation_on_minor_axis( voxel ), 2 );
