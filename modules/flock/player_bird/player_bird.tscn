@@ -31,6 +31,8 @@ axis_lock_linear_y = true
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
+contact_monitor = true
+max_contacts_reported = 2
 script = ExtResource("1_25rpd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=801781277]
