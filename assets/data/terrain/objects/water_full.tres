@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://cruo3haxltsqw"]
+
+[ext_resource type="PackedScene" uid="uid://dfmxbametk007" path="res://modules/objects/water/water.tscn" id="1_d3sq8"]
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_0g8bw"]
+
+[resource]
+script = ExtResource("2_0g8bw")
+name = "Full Water"
+scene = ExtResource("1_d3sq8")
+height_offset = 1.0
+metadata/_custom_type_script = "uid://obk0gl5ybof4"
