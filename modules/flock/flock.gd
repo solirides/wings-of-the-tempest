@@ -266,3 +266,8 @@ func transfer_boids_to_flock(flock: Flock):
 	for boid in boid_references:
 		#print("transferring boid %s" % boid)
 		boid.transfer_to_flock(flock)
+
+func teleport_flock(target_position: Vector3) -> void:
+	var displacement = target_position - get_center_of_mass()
+	for boid in all_boids:
+		boid.global_position += displacement

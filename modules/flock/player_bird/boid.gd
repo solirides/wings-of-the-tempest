@@ -446,3 +446,10 @@ func debug_wind_display(wind_force: Vector3):
 	#print($WindIndicator.scale)
 	$WindIndicator.look_at(wind_force, Vector3.UP)
 	$WindIndicator.position = wind_force / display_scale / 2.0
+
+
+func _on_body_entered(body: Node) -> void:
+	if body is Enemy and properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING:
+		# deal damage to the enemy
+		body.take_damage(100)
+		print("boid attacks enemy")
