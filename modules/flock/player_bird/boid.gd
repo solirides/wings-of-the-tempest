@@ -28,7 +28,10 @@ func get_health_percent() -> float:
 
 # Two different damage functions are defined here, one subtracts health directly and one subtracts a percentage
 # of the maximum health	
-func take_damage(damage: float) -> void:
+func take_damage(damage: float, ignore_immunity_state: bool = false) -> void:
+	if (properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING || ignore_immunity_state == false):
+		# boid is currently immune to damage
+		return
 	if (damage < 0 || health <= 0):
 		print("Invalid damage argument or health has reached zero")
 		return
@@ -84,6 +87,7 @@ var death_queued = false
 var wind_force: Vector3 = Vector3.ZERO
 
 @onready var food_detector: Area3D = $FoodDetector
+@onready var attack_cooldown_timer: Timer = $AttackCooldown
 
 func _ready() -> void:
 	#flock = get_parent() as Flock
@@ -451,5 +455,7 @@ func debug_wind_display(wind_force: Vector3):
 func _on_body_entered(body: Node) -> void:
 	if body is Enemy and properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING:
 		# deal damage to the enemy
-		body.take_damage(100)
-		print("boid attacks enemy")
+		if attack_cooldown_timer.is_stopped():
+			body.take_damage(20)
+			attack_cooldown_timer.start(properties.attack_cooldown)
+			print("boid attacks enemy")

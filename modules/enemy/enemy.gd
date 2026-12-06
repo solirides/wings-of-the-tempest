@@ -13,7 +13,7 @@ enum EnemyState {
 	RETREATING
 }
 
-@export var health = 10
+@export var health: float = 100.0
 @export var attack_damage = 1
 # Time in seconds between attacks
 @export var attack_speed = 1.0

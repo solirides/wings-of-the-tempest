@@ -57,7 +57,7 @@ func landing(delta: float) -> void:
 	var original_angle : Basis = boid.global_basis
 	
 	var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
-	boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
+	boid.global_basis = boid.global_basis.slerp(new_angle.orthonormalized(), boid.properties.rotation_smoothness.value * delta)
 	
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z 
@@ -72,7 +72,7 @@ func rising(delta: float) -> void:
 	var original_angle : Basis = boid.global_basis
 	
 	var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), target_pitch_rad)
-	global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
+	global_basis = boid.global_basis.slerp(new_angle.orthonormalized(), boid.properties.rotation_smoothness.value * delta)
 	
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z
