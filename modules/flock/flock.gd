@@ -15,6 +15,8 @@ class_name Flock
 
 @export var water_depletion_rate: float = 4.0
 @export var swooping_water_muliplier: float = 5.0
+@export var coh_decrease_rate: float = 0.1
+@export var align_decrease_rate: float = 0.1
 
 @export var num_boids: int = 10
 @export var spawn_radius: float = 10.0
@@ -167,6 +169,8 @@ func _physics_process(delta: float) -> void:
 			flock_landed()
 		BoidProperties.FLOCK_STATE.FLYING, BoidProperties.FLOCK_STATE.SCATTERING:
 			hydration -= delta * water_depletion_rate
+			boid_properties.cohesion_weight.value -= delta * coh_decrease_rate
+			boid_properties.alignment_weight.value -= delta * align_decrease_rate
 	
 	if enable_hunger_effects:
 		process_hunger(delta)

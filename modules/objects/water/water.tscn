@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dfmxbametk007"]
+
+[ext_resource type="Script" uid="uid://ohoxs1napb76" path="res://modules/objects/water/water.gd" id="1_4npc7"]
+[ext_resource type="Material" uid="uid://m83xmteamd1e" path="res://assets/materials/water_material.tres" id="2_fcyn5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kflc5"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kflc5"]
+
+[node name="Water" type="Area3D" unique_id=1060779403]
+script = ExtResource("1_4npc7")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=756536443]
+unique_name_in_owner = true
+mesh = SubResource("PlaneMesh_kflc5")
+surface_material_override/0 = ExtResource("2_fcyn5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1702300890]
+shape = SubResource("WorldBoundaryShape3D_kflc5")

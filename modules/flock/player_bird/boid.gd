@@ -421,13 +421,14 @@ func transfer_to_flock(new_flock: Flock):
 	if new_flock == flock:
 		return
 	flock.boids.erase(self)
-	flock.all_boids.erase(self)
+	if not new_flock in flock.subflocks:
+		flock.all_boids.erase(self)
 	if self not in new_flock.boids:
 		new_flock.boids.append(self)
 	if self not in new_flock.all_boids:
 		new_flock.all_boids.append(self)
-	if new_flock in flock.subflocks:
-		flock.all_boids.append(self)
+		new_flock.boids.erase(self)
+		
 	
 	flock = new_flock
 	debug_flock_display(new_flock)

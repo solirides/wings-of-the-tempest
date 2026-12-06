@@ -129,7 +129,7 @@ func _process( delta: float ) -> void:
 	# Point to selected object
 	if %ObjectSubmenu.object_data:
 		var object_data = %ObjectSubmenu.object_data;
-		var object_position = chunk.global_position + chunk.get_position_of_object( object_data, false, false );
+		var object_position = chunk.global_position + chunk.get_position_of_object( object_data, chunk_library.terrain_sampler, false, false );
 		var screen_position = %Camera.unproject_position( object_position );
 		%ObjectPointer.set_point_position( 0, screen_position - %ObjectPointer.get_parent().global_position );
 		%ObjectPointer.visible = not %Camera.is_position_behind( object_position );
