@@ -129,8 +129,8 @@ value = 4.0
 script = ExtResource("9_v6ha0")
 name = "speed"
 description = ""
-base_value = 500.0
-value = 500.0
+base_value = 12.0
+value = 12.0
 
 [sub_resource type="Resource" id="Resource_fmkhg"]
 script = ExtResource("9_v6ha0")

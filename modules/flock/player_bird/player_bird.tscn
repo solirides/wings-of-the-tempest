@@ -66,3 +66,5 @@ script = ExtResource("5_wnlco")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76406133, 0)
 mesh = SubResource("PrismMesh_6lmcw")
 surface_material_override/0 = SubResource("StandardMaterial3D_wnlco")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
