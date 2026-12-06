@@ -56,8 +56,11 @@ func landing(delta: float) -> void:
 	var target_pitch_rad : float = deg_to_rad(boid.properties.landing_angle)
 	var original_angle : Basis = boid.global_basis
 	
-	var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
-	boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
+	var new_rotation: = rotation.rotated( original_angle.x, -target_pitch_rad );
+	rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
+	
+	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
+	#boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
 	
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z 
@@ -71,8 +74,8 @@ func rising(delta: float) -> void:
 	var target_pitch_rad : float = deg_to_rad(45)
 	var original_angle : Basis = boid.global_basis
 	
-	var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), target_pitch_rad)
-	global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
+	var new_rotation: = rotation.rotated( original_angle.x, -target_pitch_rad );
+	rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
 	
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z
