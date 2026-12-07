@@ -15,7 +15,7 @@
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_06ebd"]
 sky_top_color = Color(0.6394856, 0.76958525, 0.81879675, 1)
 sky_horizon_color = Color(0.9099479, 0.9124562, 0.91746753, 1)
-ground_bottom_color = Color(0.100675784, 0.188003, 0.2258929, 1)
+ground_bottom_color = Color(0.101960786, 0.29411766, 0.18431373, 1)
 
 [sub_resource type="Sky" id="Sky_8v8ov"]
 sky_material = SubResource("ProceduralSkyMaterial_06ebd")
@@ -191,6 +191,7 @@ rotation_smoothness = SubResource("Resource_so1i6")
 steering_strength = SubResource("Resource_i67mf")
 steering_mode = 1
 flockMaxHeight = 0.0
+attack_cooldown = null
 metadata/_custom_type_script = "uid://dstx1f47q2ki1"
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_f24ow"]
