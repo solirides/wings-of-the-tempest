@@ -7,5 +7,6 @@
 render_priority = 0
 shader = ExtResource("1_0sfqq")
 shader_parameter/tex = ExtResource("2_ralep")
+shader_parameter/shade_color = Color(0, 0.42976493, 0.32071614, 1)
 shader_parameter/tex_region = Vector4(0, 0, 1, 1)
-shader_parameter/tex_scale = Vector2(2, 2)
+shader_parameter/tex_scale = Vector2(6, 6)
