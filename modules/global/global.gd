@@ -10,7 +10,11 @@ var dev_mode = OS.is_debug_build()
 var score: int = 0
 const FOOD_FACTOR = 1;
 const MONUMENT_FACTOR = 1;
- 
+
+# extremely important variable trust
+var hat_score: int = 0
+var hat_mania: bool = false
+
 var game_is_paused = false
 var end_screen_triggered = false
 

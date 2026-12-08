@@ -105,8 +105,16 @@ popup/item_0/id = 1
 popup/item_1/text = "Unlocked"
 popup/item_1/id = 0
 
+[node name="Hats" type="CheckButton" parent="ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1857736098]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_qiwav")
+text = "Hat Mania"
+alignment = 1
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
 [connection signal="value_changed" from="ScrollContainer/VBoxContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="ScrollContainer/VBoxContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="item_selected" from="ScrollContainer/VBoxContainer/VBoxContainer/CameraModeOption" to="." method="_on_camera_mode_option_item_selected"]
+[connection signal="toggled" from="ScrollContainer/VBoxContainer/VBoxContainer/Hats" to="." method="_on_hats_toggled"]
