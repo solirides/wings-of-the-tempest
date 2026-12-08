@@ -19,6 +19,9 @@ func set_seed( new_seed: int ) -> void:
 	wiggle_noise.seed = rand_from_seed( base_noise.seed )[0];
 
 func sample( voxel: Vector3i, max_height: float ) -> float:
+	
+	var slope: float = -pow( ( voxel[ get_minor_axis() ] - bar_center ) * bar_dropoff - get_deviation_on_minor_axis( voxel ), 2 );
+	slope = max( -4, slope );
+	
 	return ( base_noise.get_noise_2d( voxel.x, voxel.z ) * 0.5 + 0.5 ) \
-		* max_height - voxel.y \
-		- pow( ( voxel[ get_minor_axis() ] - bar_center ) * bar_dropoff - get_deviation_on_minor_axis( voxel ), 2 );
+		* max_height - voxel.y + slope;
