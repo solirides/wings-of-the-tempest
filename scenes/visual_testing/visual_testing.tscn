@@ -8,8 +8,8 @@
 [ext_resource type="Material" uid="uid://bwk34dp17uyri" path="res://assets/materials/wind_impact_material.tres" id="5_ufnct"]
 [ext_resource type="Material" uid="uid://dto6fxhv5ubub" path="res://assets/materials/placeholder_checker.tres" id="7_dipdn"]
 [ext_resource type="Material" uid="uid://d67yd0hsnls0" path="res://assets/materials/test.tres" id="8_es51g"]
-[ext_resource type="Material" uid="uid://m83xmteamd1e" path="res://assets/materials/water_material.tres" id="8_ohm3u"]
 [ext_resource type="Material" uid="uid://du74kmr3sjb4l" path="res://assets/materials/placeholder_checker_2.tres" id="9_ohm3u"]
+[ext_resource type="Material" uid="uid://dqyaehig55r4b" path="res://assets/materials/toon_water_material.tres" id="10_qkd13"]
 [ext_resource type="PackedScene" uid="uid://d3mpcfi2m2o0v" path="res://modules/camera/camera.tscn" id="11_3c6gx"]
 [ext_resource type="PackedScene" uid="uid://dw2ok50o8jmpy" path="res://assets/models/tree_1.glb" id="12_qkd13"]
 [ext_resource type="PackedScene" uid="uid://cbq0ineejoob8" path="res://assets/models/tree_2.glb" id="13_qkbqg"]
@@ -87,7 +87,6 @@ color_ramp = SubResource("GradientTexture1D_dipdn")
 alpha_curve = SubResource("CurveTexture_ufnct")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_f24ow"]
-material = ExtResource("8_ohm3u")
 size = Vector2(7.8, 7.8)
 subdivide_width = 20
 subdivide_depth = 20
@@ -184,8 +183,9 @@ size = Vector3(2, 1, 1)
 material = ExtResource("7_dipdn")
 
 [node name="Water2" type="MeshInstance3D" parent="." unique_id=1183953395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -2, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -2.9455845, -11)
 mesh = SubResource("PlaneMesh_f24ow")
+surface_material_override/0 = ExtResource("10_qkd13")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=21497397]
 operation = 2
@@ -196,7 +196,7 @@ size = Vector3(8, 5, 8)
 material = ExtResource("7_dipdn")
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1280238683]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.875, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -1.9662471, -11)
 operation = 2
 radius = 3.5
 height = 3.75

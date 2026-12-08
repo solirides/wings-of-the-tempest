@@ -1,0 +1,61 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dqyaehig55r4b"]
+
+[ext_resource type="Shader" uid="uid://c02dyf4i0m3nm" path="res://assets/materials/toon_water.gdshader" id="1_7yklh"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1qswq"]
+noise_type = 2
+frequency = 0.0952
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6veul"]
+noise = SubResource("FastNoiseLite_1qswq")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1v0wt"]
+noise_type = 2
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcyn5"]
+noise = SubResource("FastNoiseLite_1v0wt")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o446f"]
+noise_type = 2
+frequency = 0.0222
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8o4qw"]
+noise = SubResource("FastNoiseLite_o446f")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6veul"]
+frequency = 0.0026
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o65gp"]
+noise = SubResource("FastNoiseLite_6veul")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7yklh"]
+frequency = 0.0016
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7yklh"]
+noise = SubResource("FastNoiseLite_7yklh")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7yklh")
+shader_parameter/water_color_0 = Color(0.32202318, 0.616176, 0.6702891, 1)
+shader_parameter/water_color_1 = Color(0.19325125, 0.3166927, 0.4457115, 1)
+shader_parameter/water_noise_0 = SubResource("NoiseTexture2D_fcyn5")
+shader_parameter/water_noise_speed_0 = Vector2(0.03, 0.03)
+shader_parameter/water_noise_1 = SubResource("NoiseTexture2D_8o4qw")
+shader_parameter/water_noise_speed_1 = Vector2(-0.01, -0.01)
+shader_parameter/foam_color = Color(0.697, 0.85, 0.82195, 1)
+shader_parameter/foam_noise = SubResource("NoiseTexture2D_6veul")
+shader_parameter/foam_noise_speed = Vector2(0.001, -0.001)
+shader_parameter/wave_amplitude_0 = 3.0
+shader_parameter/wave_noise_0 = SubResource("NoiseTexture2D_o65gp")
+shader_parameter/wave_noise_speed_0 = Vector2(0.05, 0.05)
+shader_parameter/wave_amplitude_1 = 0.5
+shader_parameter/wave_noise_1 = SubResource("NoiseTexture2D_7yklh")
+shader_parameter/wave_noise_speed_1 = Vector2(-0.04, -0.04)
