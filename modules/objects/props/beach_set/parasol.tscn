@@ -4,5 +4,8 @@
 
 [node name="parasol" unique_id=1906026524 instance=ExtResource("1_61beu")]
 
-[node name="Parasol" parent="." index="0" unique_id=1158425486]
+[node name="Parasol" parent="." index="0" unique_id=615533815]
 transform = Transform3D(0.06, 0, 0, 0, 2, 0, 0, 0, 0.06, 0, 2, 0)
+
+[node name="head" parent="Parasol" index="0" unique_id=1356947000]
+layers = 2

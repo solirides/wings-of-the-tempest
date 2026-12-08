@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d1es647n8xnoi"]
+
+[ext_resource type="ArrayMesh" uid="uid://dki3nrdur7pqp" path="res://assets/models/rock0.obj" id="1_p0ayd"]
+[ext_resource type="Script" uid="uid://d16k0xer8ao2" path="res://modules/objects/props/beach_rock/rock.gd" id="2_plhfr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37psj"]
+albedo_color = Color(0.5370113, 0.5370113, 0.5370113, 1)
+
+[node name="Rock" type="MeshInstance3D" unique_id=1753607194]
+mesh = ExtResource("1_p0ayd")
+surface_material_override/0 = SubResource("StandardMaterial3D_37psj")
+script = ExtResource("2_plhfr")

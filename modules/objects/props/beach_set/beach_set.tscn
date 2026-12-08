@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cx7xpha0ub307"]
+
+[ext_resource type="PackedScene" uid="uid://cdustdldfprfy" path="res://modules/objects/props/beach_set/parasol.tscn" id="1_c1iu5"]
+[ext_resource type="Script" uid="uid://i8nmbsphdg8x" path="res://modules/objects/props/beach_set/beach_set.gd" id="1_kn1gq"]
+[ext_resource type="Texture2D" uid="uid://cjouiucfwd26x" path="res://assets/textures/temp_towel.png" id="3_kn1gq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_37psj"]
+size = Vector2(10, 10)
+
+[node name="BeachSet" type="Node3D" unique_id=369931096]
+script = ExtResource("1_kn1gq")
+
+[node name="parasol" parent="." unique_id=1906026524 instance=ExtResource("1_c1iu5")]
+
+[node name="TowelRotor" type="Node3D" parent="." unique_id=1345018679]
+unique_name_in_owner = true
+
+[node name="TowelDecal" type="Decal" parent="TowelRotor" unique_id=1493834946]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+size = Vector3(2, 10, 3)
+texture_albedo = ExtResource("3_kn1gq")
+modulate = Color(1, 0.5, 0.5, 1)
+upper_fade = 0.0
+lower_fade = 0.0
+cull_mask = 1047560
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=879478823]
+visible = false
+mesh = SubResource("PlaneMesh_37psj")
