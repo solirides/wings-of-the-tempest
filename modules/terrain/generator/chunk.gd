@@ -125,7 +125,7 @@ func create_heightmap_mesh( this_heightmap: Array3D, resolution: float ) -> void
 	var mesh: = await MesherThread.generate_mesh_on_thread( vertices, Mesh.PrimitiveType.PRIMITIVE_POINTS );
 	heightmap_mesh_instance.set_deferred( "mesh", mesh );
 
-## Create objects for this chunk based on a list of objects and vectors
+## Create objects for this chunk based on a list of object instance data
 func create_objects( objects: Array[ ChunkObjectData ], chunk_sampler: ChunkTerrainSampler, mirror_x: bool, mirror_z: bool ) -> void:
 	
 	for object_data: ChunkObjectData in objects:
@@ -143,6 +143,10 @@ func create_objects( objects: Array[ ChunkObjectData ], chunk_sampler: ChunkTerr
 		
 		# Set scene position
 		object_node.position = get_position_of_object( object_data, chunk_sampler, mirror_x, mirror_z );
+		
+		# Fail if below fail height
+		if object_node.position.y < object_data.object.fail_height:
+			continue;
 		
 		# Add to chunk
 		add_child( object_node );
@@ -185,7 +189,7 @@ func get_position_of_object( object_data: ChunkObjectData, chunk_sampler: ChunkT
 
 
 
-func create( definition: ChunkDefinition, state: ChunkGenState, consistency_mode: bool = false ) -> void:
+func create( definition: ChunkDefinition, state: ChunkGenState, extra_objects: Array[ ChunkObjectData ], consistency_mode: bool = false ) -> void:
 	
 	terrain_size = definition.terrain_size;
 	terrain_scale = definition.terrain_scale;
@@ -206,7 +210,7 @@ func create( definition: ChunkDefinition, state: ChunkGenState, consistency_mode
 	heightmap_terrain = create_heightmap( terrain_data, definition.terrain_size.y );
 	
 	# Create objects
-	var objects: = definition.get_objects();
+	var objects: = definition.get_objects() + extra_objects;
 	create_objects( objects if consistency_mode else randomize_objects( objects, state ), state.chunk_sampler, mirror_x, mirror_z );
 	
 	# Create mesh
@@ -219,6 +223,7 @@ func _ready() -> void:
 	
 	#Create internal nodes
 	mesh_instance = MeshInstance3D.new();
+	mesh_instance.layers = 8;
 	add_child( mesh_instance, false, Node.INTERNAL_MODE_FRONT );
 	heightmap_mesh_instance = MeshInstance3D.new();
 	add_child( heightmap_mesh_instance, false, Node.INTERNAL_MODE_FRONT );
