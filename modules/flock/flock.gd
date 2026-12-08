@@ -126,7 +126,7 @@ func handle_swoop_request(should_swoop: bool) -> void:
 		boid_properties.flock_state = BoidProperties.FLOCK_STATE.SWOOPING
 		land_goal = flock_goal
 	else:
-		if is_flying:
+		if boid_properties.flock_state != BoidProperties.FLOCK_STATE.SWOOPING:
 			return
 		global_position.y = boid_properties.flockMaxHeight
 		Global.camera.shaders.enable_vignette(false)

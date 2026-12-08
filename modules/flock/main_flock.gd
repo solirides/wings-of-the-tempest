@@ -170,7 +170,7 @@ func _input(event: InputEvent) -> void:
 		if swoop_action_short:
 			swoop_input_timer.stop()
 			# SHORT INPUT UP
-			handle_repel_request()
+			handle_repel_request(true)
 		else:
 			# LONG INPUT UP
 			handle_swoop_request(false)
