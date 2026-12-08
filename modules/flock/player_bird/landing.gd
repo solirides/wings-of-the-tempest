@@ -56,7 +56,7 @@ func landing(delta: float) -> void:
 	var target_pitch_rad : float = deg_to_rad(boid.properties.landing_angle)
 	var original_angle : Basis = boid.global_basis
 	
-	var new_rotation: = rotation.rotated( original_angle.x, -target_pitch_rad );
+	var new_rotation: = rotation.rotated( original_angle.x.normalized(), -target_pitch_rad );
 	rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
 	
 	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
