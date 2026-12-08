@@ -11,6 +11,7 @@ const SYNCHRONIZED_PROPERTIES: PackedStringArray = [
 
 @export var terrain_material: Material;
 @export var terrain_sampler: ChunkTerrainSampler;
+@export var terrain_decorators: Dictionary[ ChunkObject, int ];
 
 @export_group( "Chunk Properties" )
 @export var terrain_size: Vector3i;
@@ -24,6 +25,22 @@ func get_chunk_global_size() -> Vector3:
 
 func pick( state: ChunkGenState ) -> ChunkDefinition:
 	return child.pick( state );
+
+func get_decorator_set( state: ChunkGenState ) -> Array[ ChunkObjectData ]:
+	
+	var result: Array[ ChunkObjectData ]
+	
+	for object: ChunkObject in terrain_decorators.keys():
+		for i in state.get_seeded_int() % ( terrain_decorators[ object ] + 1 ):
+			
+			var new_data: = ChunkObjectData.new();
+			new_data.object = object;
+			new_data.spawn_chance = 1.0;
+			new_data.position.x = get_chunk_global_size().x * state.get_seeded_float();
+			new_data.position.y = get_chunk_global_size().z * state.get_seeded_float();
+			result.append( new_data );
+	
+	return result;
 
 func _chunk_definition_added( leaf: ChunkDecTreeLeaf ) -> void:
 

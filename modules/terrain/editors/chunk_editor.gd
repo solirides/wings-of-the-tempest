@@ -39,7 +39,8 @@ func set_chunk() -> void:
 	chunk.position = chunk_library.get_chunk_global_size() * Vector3( -0.5, 0, -0.5 );
 	add_child( chunk );
 	chunk.set_terrain_material( chunk_library.terrain_material );
-	chunk.create( chunk_definition, ChunkGenState.new( terrain_seed, chunk_library.terrain_sampler ), true );
+	var state: = ChunkGenState.new( terrain_seed, chunk_library.terrain_sampler );
+	chunk.create( chunk_definition, state, chunk_library.get_decorator_set( state ), true );
 	
 	# Freeze chunk
 	chunk.process_mode = Node.PROCESS_MODE_DISABLED;
