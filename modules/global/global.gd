@@ -52,7 +52,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if game_is_paused == false:
+	if game_is_paused == false and not end_screen_triggered:
 		time_elapsed += delta
 
 func check_ready_nodes():
