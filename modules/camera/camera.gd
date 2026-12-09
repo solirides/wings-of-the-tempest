@@ -107,6 +107,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	if Global.end_screen_triggered:
+		return;
+	
 	if free_cam_mode:
 		_free_cam_movement(delta)
 	else:

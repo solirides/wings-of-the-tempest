@@ -161,6 +161,13 @@ func _process(delta: float) -> void:
 	update_cursor()
 
 func update_cursor():
+	
+	if Global.end_screen_triggered:
+		flock_goal = Vector3.FORWARD * 9999;
+		if cursor: 
+			cursor.hide();
+		return;
+	
 	flock_goal = get_cursor_pos()
 	#global_position = get_cursor_pos()
 	if cursor:

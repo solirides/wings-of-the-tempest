@@ -111,6 +111,10 @@ func _on_food_detector_area_entered(area: Area3D) -> void:
 	food.consumed()
 
 func STAY_ON_SCREEN() -> Vector3 :
+	
+	if Global.end_screen_triggered:
+		return Vector3.ZERO;
+	
 	var force : Vector3 = Vector3.ZERO
 	var cam = Global.camera
 	var window_size = get_viewport().get_visible_rect().size
