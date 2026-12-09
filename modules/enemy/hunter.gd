@@ -97,7 +97,7 @@ func find_target() -> Node3D:
 
 func find_cluster_target() -> Node3D:
 	var boids = get_tree().get_nodes_in_group("boids")
-	var range_sq := track_range * track_range
+	var range_sq = track_range * track_range
 	var cluster_sq := cluster_radius * cluster_radius
 	# Living boids only so dead ones aren't checked twice
 	var alive: Array = []
