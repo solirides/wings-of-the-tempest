@@ -55,6 +55,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("3_vc40n")
-text = "To Main Menu"
+text = "Main Menu"
 
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
