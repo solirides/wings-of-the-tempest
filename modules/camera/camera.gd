@@ -85,10 +85,10 @@ func _input(event: InputEvent) -> void:
 		# pitch
 		target_rotation.x +=deg_to_rad(-event.screen_relative.y * mouse_sensitivity)
 		target_rotation.x = clamp(target_rotation.x, deg_to_rad(-90), deg_to_rad(90))
-	if event.is_action_pressed("post_processing"):
-		enable_post_processing = !enable_post_processing
-		$Camera/Shaders.visible = enable_post_processing
-		shake.shake()
+	#if event.is_action_pressed("post_processing"):
+	#	enable_post_processing = !enable_post_processing
+	#	$Camera/Shaders.visible = enable_post_processing
+	#	shake.shake()
 	if event.is_action_pressed("toggle_camera_lock"):
 		lock_to_axis = !lock_to_axis
 
