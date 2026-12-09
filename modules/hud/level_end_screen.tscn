@@ -57,11 +57,18 @@ something something
 123123"
 label_settings = SubResource("LabelSettings_v6k41")
 
-[node name="Quit" type="Button" parent="VBoxContainer" unique_id=890742775]
+[node name="NextLevel" type="Button" parent="VBoxContainer" unique_id=890742775]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("3_hkjrm")
-text = "To Main Menu"
+text = "Next Level"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1986648498]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("3_hkjrm")
+text = "Main Menu"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=444133455]
 visible = false
@@ -90,4 +97,6 @@ layout_mode = 2
 text = "Click here to go to the next level!"
 label_settings = SubResource("LabelSettings_mkjpr")
 
+[connection signal="pressed" from="VBoxContainer/NextLevel" to="." method="_next_level"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_quit_to_menu"]
 [connection signal="pressed" from="CenterContainer/TextureButton" to="CenterContainer" method="_on_texture_button_pressed"]
