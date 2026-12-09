@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://c3djl4ksyvk6v" path="res://assets/textures/UI/start_button_icon.png" id="16_0m3cs"]
 [ext_resource type="Texture2D" uid="uid://o4sua4do1h6l" path="res://assets/textures/UI/options_goose_icon.png" id="16_xac7c"]
 [ext_resource type="PackedScene" uid="uid://3awdp2johxrd" path="res://modules/hud/options_menu.tscn" id="17_a1gy5"]
+[ext_resource type="Texture2D" uid="uid://c5muedolq2gdo" path="res://assets/textures/UI/quitbuttonicon.png" id="18_0m3cs"]
 
 [sub_resource type="Environment" id="Environment_6lmcw"]
 background_mode = 1
@@ -335,6 +336,16 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("5_wem23")
 text = "Quit"
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Quit" unique_id=1552929319]
+layout_mode = 0
+offset_left = 125.0
+offset_top = -15.0
+offset_right = 231.20001
+offset_bottom = 71.0
+texture = ExtResource("18_0m3cs")
+expand_mode = 1
 
 [node name="Title" type="Label" parent="." unique_id=621752122]
 layout_mode = 1
