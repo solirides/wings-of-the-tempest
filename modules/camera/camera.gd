@@ -75,23 +75,26 @@ func _ready() -> void:
 	set_notify_transform( true );
 
 func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("free_cam"):
-	#	if Global.dev_mode:
-	#		toggle_free_cam()
-	#	#print("free cam disabled for now")
-	#if free_cam_mode == true and event is InputEventMouseMotion:
-	#	# yaw
-	#	target_rotation.y += deg_to_rad(-event.screen_relative.x * mouse_sensitivity)
-	#	# pitch
-	#	target_rotation.x +=deg_to_rad(-event.screen_relative.y * mouse_sensitivity)
-	#	target_rotation.x = clamp(target_rotation.x, deg_to_rad(-90), deg_to_rad(90))
-	#if event.is_action_pressed("post_processing"):
-	#	enable_post_processing = !enable_post_processing
-	#	$Camera/Shaders.visible = enable_post_processing
-	#	shake.shake()
-	#if event.is_action_pressed("toggle_camera_lock"):
-	#	lock_to_axis = !lock_to_axis
-	pass;
+	
+	if not Global.dev_mode:
+		return;
+	
+	if event.is_action_pressed("free_cam"):
+		if Global.dev_mode:
+			toggle_free_cam()
+		#print("free cam disabled for now")
+	if free_cam_mode == true and event is InputEventMouseMotion:
+		# yaw
+		target_rotation.y += deg_to_rad(-event.screen_relative.x * mouse_sensitivity)
+		# pitch
+		target_rotation.x +=deg_to_rad(-event.screen_relative.y * mouse_sensitivity)
+		target_rotation.x = clamp(target_rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	if event.is_action_pressed("post_processing"):
+		enable_post_processing = !enable_post_processing
+		$Camera/Shaders.visible = enable_post_processing
+		shake.shake()
+	if event.is_action_pressed("toggle_camera_lock"):
+		lock_to_axis = !lock_to_axis
 
 #this input statment is temporary/for debug only. I imagine that how far the camera is zoomed out will be based on how many boids are on screen.
 func _unhandled_input(event: InputEvent) -> void:
