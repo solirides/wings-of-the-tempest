@@ -4,7 +4,7 @@ extends Node
 # res://modules/global/global.tscn
 
 # enable dev_mode in editor
-var dev_mode = OS.is_debug_build()
+var dev_mode = false #OS.is_debug_build()
 
 # Scoring system
 var score: int = 0

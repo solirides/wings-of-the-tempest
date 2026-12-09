@@ -80,8 +80,7 @@ func _input(event: InputEvent) -> void:
 		return;
 	
 	if event.is_action_pressed("free_cam"):
-		if Global.dev_mode:
-			toggle_free_cam()
+		toggle_free_cam()
 		#print("free cam disabled for now")
 	if free_cam_mode == true and event is InputEventMouseMotion:
 		# yaw
