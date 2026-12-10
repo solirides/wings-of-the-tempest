@@ -99,7 +99,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if !death_queued:
 		apply_soft_collision(delta)
-		boid_movement(delta)
 		# Only use this script to affect boid-like movement.
 		# Swooping is handled in the Landing script
 		if properties.flock_state != BoidProperties.FLOCK_STATE.SWOOPING:
@@ -255,11 +254,6 @@ func apply_soft_collision(delta: float):
 	#print(soft_collision_factor)
 
 func boid_movement(delta: float):
-	# Disable this for now. Ideally we can make the boids stay on screen by changing the camera behavior instead of the boid behavior.
-	#var camera_force : Vector3 = Vector3.ZERO
-	#if cam_is_moving :
-		#camera_force = camera_velocity * properties.cam_moving_weight.value
-	
 	var boids: Array[Boid] = flock.boids
 	var neighbors : Array = []
 	
@@ -271,15 +265,11 @@ func boid_movement(delta: float):
 			neighbors.append(other)
 	
 	var repel_force := Vector3.ZERO
-	var goal_force : = Vector3.ZERO
-	var flee_force := Vector3.ZERO 
+	var goal_force : Vector3 = global_position.direction_to(flock.flock_goal) * properties.goal_weight.value
+	# var flee_force := Vector3.ZERO 
 	
-	if properties.is_fleeing :
-		flee_force = _flee(delta) * properties.flee_weight.value
-	else :
-		#heading towards the cursor/goal
-		goal_force = global_position.direction_to(flock.flock_goal) * properties.goal_weight.value
-	
+	# if properties.is_fleeing :
+	# 	flee_force = _flee(delta) * properties.flee_weight.value
 	#seperation force
 	var seperation_force : Vector3 = seperation(neighbors) * properties.seperate_weight.value
 	#alignment force
@@ -287,28 +277,29 @@ func boid_movement(delta: float):
 	#cohesion_force
 	var cohesion_force : Vector3 = cohesion(neighbors) * properties.cohesion_weight.value
 	#staying on the freaking screen
-	var stay_on_screen_force : Vector3 = STAY_ON_SCREEN() * properties.stay_on_screen_weight.value
+	# var stay_on_screen_force : Vector3 = STAY_ON_SCREEN() * properties.stay_on_screen_weight.value
 	
 	#CEO of BOID pathing 🔥
 	# boid_direction is the combined target direction of the boid
 	#print(str(self))
 	var boid_direction : Vector3 = Vector3.ZERO
-	boid_direction = (seperation_force + cohesion_force + flee_force + stay_on_screen_force)
+	boid_direction = seperation_force
 	#print(boid_direction)
 	
 	#When the cursor is in spread out/repel mode the boids have slightly modified behaviors
 	if properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
 		repel_force = repel() * properties.repel_weight.value
 		#when the camera is not moving, boids in large groups should start spinning in place.
-		var boid_subflock_spin_force : Vector3 = Vector3.ZERO
-		if cam_is_moving == false :
-			boid_subflock_spin_force = spinning(local_center(neighbors), neighbors) * properties.spin_weight.value
-		var spin_alignment = alignment_force * 0.2
-		# camera force would go here
-		boid_direction += spin_alignment + boid_subflock_spin_force + repel_force
+		#var boid_subflock_spin_force : Vector3 = Vector3.ZERO
+		#if cam_is_moving == false :
+			#boid_subflock_spin_force = spinning(local_center(neighbors), neighbors) * properties.spin_weight.value
+		#var spin_alignment = alignment_force * 0.2
+		
+		#boid_direction += spin_alignment + boid_subflock_spin_force + repel_force
+		boid_direction += repel_force
 	else :
 		# goal force is normalized and scaled by the goal weight earlier in this function
-		boid_direction += goal_force + alignment_force
+		boid_direction += goal_force + alignment_force + cohesion_force
 
 	boid_direction.y = 0
 	boid_direction = boid_direction.normalized()

@@ -85,7 +85,8 @@ func update_debug_info():
 			lines.append("hunger speed modifier: " + str(Global.flock.boid_properties.speed.get_modifier("hunger_penalty").modifier_value))
 		lines.append("speed: " + str(Global.flock.boid_properties.speed.value))
 		lines.append("hydration: " + str(Global.flock.hydration))
-		lines.append("scattering: " + str(Global.flock.boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING))
+		lines.append("BoidProperties.FLOCK_STATE.SCATTERING: " + str(Global.flock.boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING))
+		lines.append("BoidProperties.FLOCK_STATE: " + str(BoidProperties.FLOCK_STATE.find_key(Global.flock.boid_properties.flock_state)))
 	$DebugInfo.text = "\n".join(lines)
 
 

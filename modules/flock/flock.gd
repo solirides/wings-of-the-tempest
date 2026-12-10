@@ -103,10 +103,12 @@ func handle_repel_request(state: bool = (boid_properties.flock_state != BoidProp
 	else:
 		if boid_properties.flock_state != BoidProperties.FLOCK_STATE.SCATTERING:
 			return
-		boid_properties.flock_state = BoidProperties.FLOCK_STATE.FLYING
+		
 		boid_properties.is_fleeing = false
-		boid_properties.flee_timer = 0.0
+		#boid_properties.flee_timer = 0.0
 		boid_properties.flee_direction = Vector3.ZERO
+		boid_properties.flock_state = BoidProperties.FLOCK_STATE.FLYING
+		
 		Global.camera.shaders.enable_vignette(false)
 		
 

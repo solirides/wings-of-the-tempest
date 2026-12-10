@@ -44,7 +44,7 @@ enum FLOCK_STATE {
 # coward shit
 @export var flee_weight : Stat           = Stat.new("flee_weight",           "", 2.1)
 @export var is_fleeing : bool = false
-@export var flee_timer: float = 0.0
+# @export var flee_timer: float = 0.0
 @export var flee_duration : Stat         = Stat.new("flee_duration",         "", 3)   # 3 seconds
 @export var flee_direction : Vector3 = Vector3.ZERO
 
