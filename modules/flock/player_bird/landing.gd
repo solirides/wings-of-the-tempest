@@ -151,16 +151,16 @@ func is_any_boid_near_goal() -> bool:
 
 #helper function which updates the boids y-pos based on the terrain height.
 func touch_grass() -> float:
-	var above_chunk = Chunk.get_chunk_containing_global_position(boid.global_position)
-	if !is_instance_valid(above_chunk):
-		print("Failed to land at position: ", global_position)
-		return boid.properties.flockMaxHeight 
 	
-	var relative_position: Vector3 = boid.global_position - above_chunk.global_position
-	var horizontal := Vector2(relative_position.x, relative_position.z)
+	var above_chunk: = Chunk.get_chunk_containing_global_position( boid.global_position );
 	
-	if above_chunk.is_height_accessible(horizontal):
-		var terrain_height = above_chunk.global_position.y + above_chunk.get_height(above_chunk.heightmap_accessibility, horizontal)
-		return terrain_height
+	if !is_instance_valid( above_chunk ):
+		print( "Failed to land at position: ", global_position );
+		return boid.properties.flockMaxHeight;
 	
-	return boid.properties.flockMaxHeight
+	var horizontal := Vector2( boid.global_position.x, boid.global_position.z );
+	
+	if above_chunk.is_height_accessible_global( horizontal ):
+		return above_chunk.get_height_global( above_chunk.heightmap_accessibility, horizontal );
+	
+	return boid.properties.flockMaxHeight;
