@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://cx1ufhose3hwd"]
+
+[ext_resource type="Script" uid="uid://bh87rke3owanb" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_gqva7"]
+[ext_resource type="Resource" uid="uid://cruo3haxltsqw" path="res://assets/data/terrain/objects/water_full.tres" id="2_ucua2"]
+[ext_resource type="Resource" uid="uid://bn8r5t6bf1i4y" path="res://assets/data/terrain/objects/crab.tres" id="3_cxp0v"]
+[ext_resource type="Script" uid="uid://cks7psb1tg0ob" path="res://modules/terrain/generator/chunk_definition.gd" id="3_nadxm"]
+[ext_resource type="Script" uid="uid://hn4a0fyr272r" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="4_cxp0v"]
+[ext_resource type="Resource" uid="uid://df2vefay57ybq" path="res://assets/data/terrain/objects/seagull.tres" id="4_roigq"]
+
+[sub_resource type="Resource" id="Resource_8oj5t"]
+script = ExtResource("1_gqva7")
+object = ExtResource("2_ucua2")
+
+[sub_resource type="Resource" id="Resource_wowlb"]
+script = ExtResource("1_gqva7")
+object = ExtResource("3_cxp0v")
+position = Vector2(34, 10)
+spawn_chance = 0.6
+
+[sub_resource type="Resource" id="Resource_5rbyk"]
+script = ExtResource("1_gqva7")
+object = ExtResource("3_cxp0v")
+position = Vector2(33, 40)
+spawn_chance = 0.6
+
+[sub_resource type="Resource" id="Resource_x00di"]
+script = ExtResource("1_gqva7")
+object = ExtResource("4_roigq")
+position = Vector2(10, 30)
+spawn_chance = 0.6
+
+[sub_resource type="Resource" id="Resource_udgsv"]
+script = ExtResource("1_gqva7")
+object = ExtResource("4_roigq")
+position = Vector2(48, 20)
+
+[resource]
+script = ExtResource("3_nadxm")
+terrain_size = Vector3i(16, 16, 16)
+terrain_scale = Vector3(4, 1, 4)
+terrain_decorator_height = 6
+terrain_accessible_height = 8
+objects = Array[ExtResource("1_gqva7")]([SubResource("Resource_8oj5t"), SubResource("Resource_wowlb"), SubResource("Resource_5rbyk"), SubResource("Resource_x00di"), SubResource("Resource_udgsv")])
+can_mirror_x = true
+can_mirror_z = true
