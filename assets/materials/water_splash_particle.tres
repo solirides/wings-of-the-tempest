@@ -7,8 +7,8 @@ colors = PackedColorArray(0.69803923, 0.8509804, 0.8235294, 1, 0.32156864, 0.615
 gradient = SubResource("Gradient_bifyp")
 
 [sub_resource type="Curve" id="Curve_bifyp"]
-_data = [Vector2(0, 0), 0.0, 7.310862, 0, 0, Vector2(1, 0), 1.0661675, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0), 0.0, 7.310862, 0, 0, Vector2(0.19262296, 0.30337083), -1.1994376, -1.1994376, 0, 0, Vector2(1, 0), 0.06686763, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_n0ipq"]
 curve = SubResource("Curve_bifyp")
@@ -18,7 +18,7 @@ use_rotation_3d = true
 rotation_3d_min = Vector3(0, 0, 0)
 rotation_3d_max = Vector3(180, 45, 180)
 direction = Vector3(0, 1, 0)
-initial_velocity_min = 1.0
-initial_velocity_max = 2.0
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
 scale_curve = SubResource("CurveTexture_n0ipq")
 color_ramp = SubResource("GradientTexture1D_kqmj7")
