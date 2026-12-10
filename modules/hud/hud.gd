@@ -87,6 +87,7 @@ func update_debug_info():
 		lines.append("hydration: " + str(Global.flock.hydration))
 		lines.append("BoidProperties.FLOCK_STATE.SCATTERING: " + str(Global.flock.boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING))
 		lines.append("BoidProperties.FLOCK_STATE: " + str(BoidProperties.FLOCK_STATE.find_key(Global.flock.boid_properties.flock_state)))
+		lines.append("flock center of mass " + str(Global.flock.get_center_of_mass()))
 	$DebugInfo.text = "\n".join(lines)
 
 
