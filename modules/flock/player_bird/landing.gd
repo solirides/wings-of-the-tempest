@@ -32,8 +32,8 @@ func _physics_process(delta: float) -> void:
 			if last_flock_state == BoidProperties.FLOCK_STATE.FLYING \
 			or last_flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
 				current_state = STATE.LANDING
-				boid.linear_velocity = Vector3.ZERO
-				boid.angular_velocity = Vector3.ZERO
+				#boid.linear_velocity = Vector3.ZERO
+				#boid.angular_velocity = Vector3.ZERO
 		_:
 			# if scattering
 			current_state = STATE.FLYING
