@@ -35,7 +35,6 @@ albedo_color = Color(0.078431375, 0.43529412, 1, 1)
 script = ExtResource("1_btmmu")
 split_boid_count = 3
 swoop_max_duration = 1.0
-water_depletion_rate = 1.0
 cursor = NodePath("MeshInstance3D2")
 subflocks = [NodePath("SubFlock")]
 

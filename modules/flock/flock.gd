@@ -8,13 +8,13 @@ class_name Flock
 @export var enable_hunger_effects = true
 @export var max_hunger: float = 100.0
 @export var current_hunger: float = max_hunger
-@export var starve_rate: float = 2.0
+@export var starve_rate: float = 0.08
 @export var starve_death_interval: float = 15.0
 @export var speed_penalty_interval: float = 0.1
 @export var min_hunger_speed_penalty: float = 0.7
 
-@export var water_depletion_rate: float = 4.0
-@export var swooping_water_muliplier: float = 5.0
+@export var water_depletion_rate: float = 2.0
+@export var swooping_water_muliplier: float = 8.0
 @export var coh_decrease_rate: float = 0.1
 @export var align_decrease_rate: float = 0.1
 
@@ -51,6 +51,10 @@ func get_hydration() -> float:
 
 func get_hydration_percent() -> float:
 	return hydration / WATER_CAPACITY
+
+func add_hydration(amount:float):
+	hydration += amount
+	check_hydration_status()
 
 func take_percent_hydration(take_percent: float) -> void:
 	if (take_percent > 1.0 || take_percent < 0 || hydration <= 0):
