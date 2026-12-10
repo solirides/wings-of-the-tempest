@@ -106,6 +106,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_food_detector_area_entered(area: Area3D) -> void:
 	# Area3D is a child of the Food root node
+	if area.get_parent() is not Food:
+		return
 	var food: Food = area.get_parent()
 	# this stops several boids from eating the same food in one physics frame
 	if not food is Food or food.eaten:
@@ -472,7 +474,8 @@ func _on_body_entered(body: Node) -> void:
 			body.take_damage(20)
 			attack_cooldown_timer.start(properties.attack_cooldown)
 			print("boid attacks enemy")
-			
+	
+	# This will only work for physics bodies, not areas
 	if body.is_in_group("water"):
 		# refill hydration
-		flock.give_proportional_hydration(1, 0.02)
+		flock.give_proportional_hydration(1, 0.2)

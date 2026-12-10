@@ -23,6 +23,7 @@ shading_mode = 0
 
 [node name="PlayerBird" type="RigidBody3D" unique_id=1004426464 groups=["boids"]]
 collision_layer = 16
+collision_mask = 7
 axis_lock_linear_y = true
 axis_lock_angular_x = true
 axis_lock_angular_y = true
