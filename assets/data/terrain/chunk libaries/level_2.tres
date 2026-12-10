@@ -1,18 +1,38 @@
 [gd_resource type="Resource" script_class="ChunkLibrary" format=3 uid="uid://jr30dwg8v05i"]
 
-[ext_resource type="Script" uid="uid://44koh7shycpg" path="res://modules/terrain/decision tree/chunk_dec_tree.gd" id="1_1ugls"]
+[ext_resource type="Script" uid="uid://xavbwey3mu0d" path="res://modules/terrain/decision tree/chunk_dec_tree.gd" id="1_1ugls"]
 [ext_resource type="Material" uid="uid://b4jrl52kfo77w" path="res://assets/materials/terrain_sand.tres" id="2_0jf50"]
 [ext_resource type="Script" uid="uid://bvb2f7upy448u" path="res://modules/terrain/decision tree/chunk_dec_tree_if_linear.gd" id="2_k0fxd"]
 [ext_resource type="Resource" uid="uid://beaqdh8tpqpse" path="res://assets/data/terrain/chunk definitions/level2/empty.tres" id="2_tje12"]
 [ext_resource type="Script" uid="uid://c6osxaladig8f" path="res://modules/terrain/generator/chunk_terrain_sampler_bar.gd" id="3_0jf50"]
-[ext_resource type="Script" uid="uid://ch801uy47d3n8" path="res://modules/terrain/decision tree/chunk_dec_tree_leaf.gd" id="3_co727"]
+[ext_resource type="Script" uid="uid://druojap16exs5" path="res://modules/terrain/decision tree/chunk_dec_tree_leaf.gd" id="3_co727"]
 [ext_resource type="Resource" uid="uid://dgly4erqjn5ii" path="res://assets/data/terrain/chunk definitions/level2/goal.tres" id="3_xmvmj"]
-[ext_resource type="Script" uid="uid://co575tntrn7ie" path="res://modules/terrain/decision tree/chunk_dec_tree_group_priority.gd" id="4_6wwxf"]
+[ext_resource type="Script" uid="uid://dk1yhnyg4gnx5" path="res://modules/terrain/decision tree/chunk_dec_tree_group_priority.gd" id="4_6wwxf"]
 [ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="6_co727"]
+[ext_resource type="Resource" path="res://assets/data/terrain/chunk definitions/level2/two_crabs.tres" id="6_hvqcf"]
 [ext_resource type="Resource" uid="uid://dn1ac0gxqr0jt" path="res://assets/data/terrain/objects/prop_parasol.tres" id="7_6wwxf"]
+[ext_resource type="Resource" path="res://assets/data/terrain/chunk definitions/level2/gulls.tres" id="7_ekr1e"]
+[ext_resource type="Script" uid="uid://q24m030qxhax" path="res://modules/terrain/decision tree/chunk_dec_tree_group_random.gd" id="7_st3t0"]
 [ext_resource type="Resource" uid="uid://5moxc38k13w4" path="res://assets/data/terrain/objects/prop_beach_set.tres" id="8_6wwxf"]
 [ext_resource type="Resource" uid="uid://0gjccm7f6rkb" path="res://assets/data/terrain/objects/prop_rock.tres" id="9_8dsou"]
+[ext_resource type="Resource" uid="uid://ct177l1rxwhlu" path="res://assets/data/terrain/objects/prop_shell0.tres" id="12_rghx6"]
 [ext_resource type="Script" uid="uid://c2fvqmbrch2q0" path="res://modules/terrain/generator/chunk_library.gd" id="13_7gx32"]
+[ext_resource type="Resource" uid="uid://dru4ba2kumqyx" path="res://assets/data/terrain/objects/prop_shell1.tres" id="13_eaxmj"]
+[ext_resource type="Resource" uid="uid://c1j6goahgqwl1" path="res://assets/data/terrain/objects/prop_shell2.tres" id="14_hvqcf"]
+[ext_resource type="Resource" uid="uid://b7xgwgl3gsrh2" path="res://assets/data/terrain/objects/prop_shell3.tres" id="15_st3t0"]
+[ext_resource type="Resource" uid="uid://buxq21dj2r1jx" path="res://assets/data/terrain/objects/prop_shell4.tres" id="16_ekr1e"]
+[ext_resource type="Resource" uid="uid://nivwum84khq5" path="res://assets/data/terrain/objects/prop_shell5.tres" id="17_ajc6d"]
+
+[sub_resource type="Resource" id="Resource_1ml68"]
+script = ExtResource("3_co727")
+chunk = ExtResource("2_tje12")
+
+[sub_resource type="Resource" id="Resource_nfdo6"]
+script = ExtResource("2_k0fxd")
+operation = "Less or Equal"
+operand = 1
+succeed = SubResource("Resource_1ml68")
+metadata/_custom_type_script = "uid://bvb2f7upy448u"
 
 [sub_resource type="Resource" id="Resource_pg3t3"]
 script = ExtResource("3_co727")
@@ -24,13 +44,26 @@ operand = 15
 succeed = SubResource("Resource_pg3t3")
 metadata/_custom_type_script = "uid://bvb2f7upy448u"
 
+[sub_resource type="Resource" id="Resource_h5ihw"]
+script = ExtResource("3_co727")
+chunk = ExtResource("6_hvqcf")
+
+[sub_resource type="Resource" id="Resource_cnwuv"]
+script = ExtResource("3_co727")
+chunk = ExtResource("7_ekr1e")
+
+[sub_resource type="Resource" id="Resource_b4jqg"]
+script = ExtResource("7_st3t0")
+children = Array[ExtResource("1_1ugls")]([SubResource("Resource_h5ihw"), SubResource("Resource_cnwuv")])
+metadata/_custom_type_script = "uid://q24m030qxhax"
+
 [sub_resource type="Resource" id="Resource_ia0ay"]
 script = ExtResource("3_co727")
 chunk = ExtResource("2_tje12")
 
 [sub_resource type="Resource" id="Resource_f24rf"]
 script = ExtResource("4_6wwxf")
-children = Array[ExtResource("1_1ugls")]([SubResource("Resource_0radk"), SubResource("Resource_ia0ay")])
+children = Array[ExtResource("1_1ugls")]([SubResource("Resource_nfdo6"), SubResource("Resource_0radk"), SubResource("Resource_b4jqg"), SubResource("Resource_ia0ay")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_brxtv"]
 frequency = 0.1
@@ -54,7 +87,13 @@ terrain_sampler = SubResource("Resource_nt80m")
 terrain_decorators = Dictionary[ExtResource("6_co727"), int]({
 ExtResource("7_6wwxf"): 1,
 ExtResource("8_6wwxf"): 3,
-ExtResource("9_8dsou"): 10
+ExtResource("9_8dsou"): 10,
+ExtResource("12_rghx6"): 5,
+ExtResource("13_eaxmj"): 5,
+ExtResource("14_hvqcf"): 5,
+ExtResource("15_st3t0"): 5,
+ExtResource("16_ekr1e"): 5,
+ExtResource("17_ajc6d"): 5
 })
 terrain_size = Vector3i(16, 16, 16)
 terrain_scale = Vector3(4, 1, 4)

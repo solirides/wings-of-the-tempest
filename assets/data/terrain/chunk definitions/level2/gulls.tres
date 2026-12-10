@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://d1gwu010wuusm"]
+
+[ext_resource type="Script" uid="uid://bh87rke3owanb" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_donn1"]
+[ext_resource type="Resource" uid="uid://cruo3haxltsqw" path="res://assets/data/terrain/objects/water_full.tres" id="2_767t6"]
+[ext_resource type="Resource" uid="uid://df2vefay57ybq" path="res://assets/data/terrain/objects/seagull.tres" id="3_0svbq"]
+[ext_resource type="Script" uid="uid://cks7psb1tg0ob" path="res://modules/terrain/generator/chunk_definition.gd" id="4_d150b"]
+[ext_resource type="Script" uid="uid://hn4a0fyr272r" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="5_ihmxi"]
+
+[sub_resource type="Resource" id="Resource_8oj5t"]
+script = ExtResource("1_donn1")
+object = ExtResource("2_767t6")
+
+[sub_resource type="Resource" id="Resource_idonh"]
+script = ExtResource("1_donn1")
+object = ExtResource("3_0svbq")
+position = Vector2(10, 20)
+spawn_chance = 0.5
+
+[sub_resource type="Resource" id="Resource_f0top"]
+script = ExtResource("1_donn1")
+object = ExtResource("3_0svbq")
+position = Vector2(50, 50)
+spawn_chance = 0.5
+
+[resource]
+script = ExtResource("4_d150b")
+terrain_size = Vector3i(16, 16, 16)
+terrain_scale = Vector3(4, 1, 4)
+terrain_decorator_height = 6
+terrain_accessible_height = 8
+objects = Array[ExtResource("1_donn1")]([SubResource("Resource_8oj5t"), SubResource("Resource_idonh"), SubResource("Resource_f0top")])

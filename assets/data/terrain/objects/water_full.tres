@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://cruo3haxltsqw"]
 
-[ext_resource type="PackedScene" uid="uid://dfmxbametk007" path="res://modules/objects/water/water.tscn" id="1_d3sq8"]
+[ext_resource type="PackedScene" uid="uid://wb8dcsqpemsb" path="res://modules/objects/water/water_full.tscn" id="1_d3sq8"]
 [ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_0g8bw"]
 
 [resource]
