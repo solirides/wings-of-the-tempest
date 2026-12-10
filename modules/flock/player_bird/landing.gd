@@ -66,7 +66,7 @@ func landing(delta: float) -> void:
 	var target_basis : Basis = reference_basis * Basis(Vector3.RIGHT, -target_pitch_rad)
 
 	var weight = clampf(boid.properties.rotation_smoothness.value * delta, 0.0, 1.0)
-	boid.global_basis = boid.global_basis.slerp(target_basis, weight).orthonormalized()
+	boid.global_basis = boid.global_basis.slerp(target_basis.orthonormalized(), weight).orthonormalized()
 	
 	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
 	#boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
