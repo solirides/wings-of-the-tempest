@@ -39,6 +39,7 @@ project/assembly_name="Wings of the Tempest"
 [global_group]
 
 boids=""
+water=""
 
 [input]
 
@@ -146,6 +147,7 @@ debug_spawn={
 3d_render/layer_4="Terrain"
 3d_physics/layer_2="food"
 3d_physics/layer_3="terrain"
+3d_physics/layer_4="water"
 3d_physics/layer_5="player_boid"
 
 [physics]
