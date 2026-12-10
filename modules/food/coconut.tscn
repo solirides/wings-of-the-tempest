@@ -13,6 +13,8 @@ edible_parts = [NodePath(".")]
 consume_all = true
 
 [node name="Area3D" type="Area3D" parent="." index="1" unique_id=1985379930]
+collision_layer = 2
+collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=23599526]
 transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, 0, 0)
