@@ -14,13 +14,22 @@
 [ext_resource type="Resource" uid="uid://bw7p2fplepmg6" path="res://assets/data/terrain/chunk definitions/level1/bush_circle.tres" id="7_q578r"]
 [ext_resource type="Script" uid="uid://q24m030qxhax" path="res://modules/terrain/decision tree/chunk_dec_tree_group_random.gd" id="8_1ajgl"]
 [ext_resource type="Resource" uid="uid://cidh14pdwosxt" path="res://assets/data/terrain/chunk definitions/level1/hunters.tres" id="9_42qex"]
-[ext_resource type="Resource" uid="uid://cjh61ei0bgdbq" path="res://assets/data/terrain/chunk definitions/level1/river.tres" id="9_hnewp"]
 [ext_resource type="Resource" uid="uid://30g7cjpbh4l2" path="res://assets/data/terrain/chunk definitions/level1/spotty_trees.tres" id="10_1ajgl"]
 [ext_resource type="Resource" uid="uid://cyh8ptuk1i3xj" path="res://assets/data/terrain/chunk definitions/level1/scatter.tres" id="11_42qex"]
 [ext_resource type="Material" uid="uid://bt5nph1wxgig7" path="res://assets/materials/terrain_grass.tres" id="14_42qex"]
 [ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="14_pg3t3"]
 [ext_resource type="Script" uid="uid://ceopyb0p0ehlc" path="res://modules/terrain/generator/chunk_terrain_sampler_basic.gd" id="15_42qex"]
 [ext_resource type="Resource" uid="uid://0gjccm7f6rkb" path="res://assets/data/terrain/objects/prop_rock.tres" id="15_et76a"]
+
+[sub_resource type="Resource" id="Resource_f24rf"]
+script = ExtResource("4_jtd2x")
+chunk = ExtResource("3_gs034")
+
+[sub_resource type="Resource" id="Resource_0lhw3"]
+script = ExtResource("2_0km5h")
+operand = 15
+succeed = SubResource("Resource_f24rf")
+metadata/_custom_type_script = "uid://bvb2f7upy448u"
 
 [sub_resource type="Resource" id="Resource_tjuca"]
 script = ExtResource("4_jtd2x")
@@ -59,25 +68,6 @@ chunk = ExtResource("7_8bpn7")
 script = ExtResource("2_0km5h")
 operand = 3
 succeed = SubResource("Resource_fbdid")
-metadata/_custom_type_script = "uid://bvb2f7upy448u"
-
-[sub_resource type="Resource" id="Resource_rt267"]
-script = ExtResource("4_jtd2x")
-chunk = ExtResource("9_hnewp")
-
-[sub_resource type="Resource" id="Resource_fo8qj"]
-script = ExtResource("6_jtd2x")
-period = 3
-succeed = SubResource("Resource_rt267")
-
-[sub_resource type="Resource" id="Resource_f24rf"]
-script = ExtResource("4_jtd2x")
-chunk = ExtResource("3_gs034")
-
-[sub_resource type="Resource" id="Resource_0lhw3"]
-script = ExtResource("2_0km5h")
-operand = 15
-succeed = SubResource("Resource_f24rf")
 metadata/_custom_type_script = "uid://bvb2f7upy448u"
 
 [sub_resource type="Resource" id="Resource_kmbuj"]
@@ -150,7 +140,7 @@ metadata/_custom_type_script = "uid://q24m030qxhax"
 
 [sub_resource type="Resource" id="Resource_otp6g"]
 script = ExtResource("2_otp6g")
-children = Array[ExtResource("1_so3pr")]([SubResource("Resource_47xib"), SubResource("Resource_41qse"), SubResource("Resource_57f14"), SubResource("Resource_nmb2h"), SubResource("Resource_fo8qj"), SubResource("Resource_0lhw3"), SubResource("Resource_bch8y"), SubResource("Resource_mxnqw"), SubResource("Resource_pg3t3"), SubResource("Resource_kkjly")])
+children = Array[ExtResource("1_so3pr")]([SubResource("Resource_0lhw3"), SubResource("Resource_47xib"), SubResource("Resource_41qse"), SubResource("Resource_57f14"), SubResource("Resource_nmb2h"), SubResource("Resource_nmb2h"), SubResource("Resource_bch8y"), SubResource("Resource_mxnqw"), SubResource("Resource_pg3t3"), SubResource("Resource_kkjly")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_brxtv"]
 frequency = 0.1
