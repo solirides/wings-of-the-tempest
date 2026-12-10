@@ -4,10 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://cw2nmsb2q5ynn" path="res://assets/textures/UI/healthbarUnder.png" id="2_sunxf"]
 [ext_resource type="Texture2D" uid="uid://oi42l00xp8p1" path="res://WoT_tomato_big.png" id="3_fib5d"]
 [ext_resource type="Texture2D" uid="uid://d0cvmckaqaoa7" path="res://assets/textures/UI/healthbarProgress.png" id="3_v6k41"]
+[ext_resource type="Script" uid="uid://cf3scv2k4fnyi" path="res://modules/hud/hunger_container.gd" id="5_66fwg"]
 [ext_resource type="Texture2D" uid="uid://b682hdcf1k2x4" path="res://WoT_water_1.png" id="6_ugr31"]
 [ext_resource type="Texture2D" uid="uid://bdgida065gbo4" path="res://assets/textures/UI/waterbarProgress.png" id="7_ngoot"]
+[ext_resource type="Texture2D" uid="uid://cylrnsdjcl0nl" path="res://WoT_coconut_big.png" id="7_onxet"]
 [ext_resource type="Script" uid="uid://dev0witimtagw" path="res://modules/hud/score.gd" id="8_dyoe6"]
 [ext_resource type="Script" uid="uid://b2172yn6kueq4" path="res://modules/hud/stopwatch.gd" id="8_nvutd"]
+[ext_resource type="Texture2D" uid="uid://dd8t8gics7cac" path="res://assets/textures/UI/hungerBarProgressCoconut.png" id="9_jlwft"]
 [ext_resource type="FontFile" uid="uid://drsthoauf0pcs" path="res://assets/fonts/Overlock/Overlock-Bold.ttf" id="9_jqmsc"]
 [ext_resource type="PackedScene" uid="uid://dxrvc1r50brce" path="res://modules/hud/level_end_screen.tscn" id="11_jqmsc"]
 [ext_resource type="FontFile" uid="uid://cx7w8xbogumup" path="res://assets/fonts/Overlock/Overlock-BoldItalic.ttf" id="12_15qhp"]
@@ -121,6 +124,9 @@ offset_transform_position = Vector2(20, 20)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Bars" unique_id=313975500]
 layout_mode = 2
+script = ExtResource("5_66fwg")
+icon_textures = Array[Texture2D]([ExtResource("3_fib5d"), ExtResource("7_onxet")])
+bar_textures = Array[Texture2D]([ExtResource("3_v6k41"), ExtResource("9_jlwft")])
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Bars/HBoxContainer" unique_id=28838331]
 custom_minimum_size = Vector2(40, 40)

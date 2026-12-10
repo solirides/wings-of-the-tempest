@@ -1,5 +1,7 @@
 extends Control
 
+@onready var hunger_container = $HungerBoxContainer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.visible = false
@@ -21,6 +23,8 @@ func update_stats():
 
 func _quit_to_menu() -> void:
 	Global.start_scene_change( "res://scenes/main_menu/main_menu.tscn" );
+	hunger_container.next_icon()
 
 func _next_level() -> void:
 	Global.start_scene_change( Global.world.next_level );
+	
