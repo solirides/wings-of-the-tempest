@@ -11,6 +11,8 @@ extends Control
 @onready var menu_backdrop = $MenuBackdrop
 var active_menu: Control = null
 
+var controls_label_timer: SceneTreeTimer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.hud = self
@@ -25,6 +27,14 @@ func _ready() -> void:
 	
 	$DebugInfo.visible = show_debug_text && Global.dev_mode
 	
+	
+	start_controls_label_flash()
+
+func start_controls_label_flash():
+	controls_label_timer = get_tree().create_timer(3)
+	await controls_label_timer.timeout
+	$DebugInfo/Controls.visible = false
+	#controls_label_timer.timeout.connect()
 
 func _on_main_nodes_ready():
 	#print("on main nodes ready")

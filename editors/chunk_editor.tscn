@@ -554,7 +554,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -190.0
-offset_top = -110.0
+offset_top = -207.0
 offset_right = -10.0
 offset_bottom = -10.0
 grow_horizontal = 0
@@ -568,6 +568,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="SeedSlider" type="HSlider" parent="CanvasLayer/Control/QuickMenu/VBoxContainer" unique_id=20213810]
+layout_mode = 2
 
 [node name="DirectionHint" type="HBoxContainer" parent="CanvasLayer/Control/QuickMenu/VBoxContainer" unique_id=1593865159]
 layout_mode = 2
@@ -653,6 +656,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_eeqaq")
 [connection signal="pressed" from="CanvasLayer/Control/Bar/FileSelect/NewLibButton" to="." method="_new_library"]
 [connection signal="object_deleted" from="CanvasLayer/Control/ObjectSubmenu" to="." method="_chunk_object_erased"]
 [connection signal="object_modified" from="CanvasLayer/Control/ObjectSubmenu" to="." method="_chunk_object_updated"]
+[connection signal="value_changed" from="CanvasLayer/Control/QuickMenu/VBoxContainer/SeedSlider" to="." method="_set_test_seed"]
 [connection signal="pressed" from="CanvasLayer/Control/QuickMenu/VBoxContainer/DirectionHint/SetDirectionHintZ-" to="." method="_set_direction_hint_ZN"]
 [connection signal="pressed" from="CanvasLayer/Control/QuickMenu/VBoxContainer/DirectionHint/SetDirectionHintZ+" to="." method="_set_direction_hint_ZP"]
 [connection signal="pressed" from="CanvasLayer/Control/QuickMenu/VBoxContainer/DirectionHint/SetDirectionHintX-" to="." method="_set_direction_hint_XN"]

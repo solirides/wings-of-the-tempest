@@ -16,7 +16,10 @@
 [ext_resource type="FontFile" uid="uid://cmchjctewv1kf" path="res://assets/fonts/Overlock/Overlock-Regular.ttf" id="11_vnpsp"]
 [ext_resource type="Script" uid="uid://dj2e77eb1bmrp" path="res://scenes/main_menu/bobbing_animation.gd" id="12_4ujhu"]
 [ext_resource type="FontFile" uid="uid://dty6ddeqe5y2d" path="res://assets/fonts/Ephesis-Regular.ttf" id="15_4ujhu"]
+[ext_resource type="Texture2D" uid="uid://c3djl4ksyvk6v" path="res://assets/textures/UI/start_button_icon.png" id="16_0m3cs"]
+[ext_resource type="Texture2D" uid="uid://o4sua4do1h6l" path="res://assets/textures/UI/options_goose_icon.png" id="16_xac7c"]
 [ext_resource type="PackedScene" uid="uid://3awdp2johxrd" path="res://modules/hud/options_menu.tscn" id="17_a1gy5"]
+[ext_resource type="Texture2D" uid="uid://c5muedolq2gdo" path="res://assets/textures/UI/quitbuttonicon.png" id="18_0m3cs"]
 
 [sub_resource type="Environment" id="Environment_6lmcw"]
 background_mode = 1
@@ -279,9 +282,9 @@ texture = SubResource("GradientTexture1D_6lmcw")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.16875
-anchor_top = 0.5
-anchor_right = 0.16875
-anchor_bottom = 0.5
+anchor_top = 0.42916667
+anchor_right = 0.2046875
+anchor_bottom = 0.5708333
 offset_left = -100.0
 offset_top = -58.0
 offset_right = 100.0
@@ -296,18 +299,53 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("5_wem23")
 text = "Start"
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Start" unique_id=194588662]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -5.0
+offset_right = 228.59998
+offset_bottom = 64.0
+texture = ExtResource("16_0m3cs")
+expand_mode = 1
 
 [node name="Options" type="Button" parent="VBoxContainer" unique_id=2122003374]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("5_wem23")
-text = "Options"
+text = "Options
+"
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Options" unique_id=2094073570]
+z_index = -1
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 166.0
+offset_top = -5.0
+offset_right = 239.66666
+offset_bottom = -3.0
+grow_vertical = 2
+texture = ExtResource("16_xac7c")
+expand_mode = 1
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1360772920]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = ExtResource("5_wem23")
 text = "Quit"
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Quit" unique_id=1552929319]
+layout_mode = 0
+offset_left = 125.0
+offset_top = -15.0
+offset_right = 231.20001
+offset_bottom = 71.0
+texture = ExtResource("18_0m3cs")
+expand_mode = 1
 
 [node name="Title" type="Label" parent="." unique_id=621752122]
 layout_mode = 1
@@ -344,6 +382,7 @@ grow_vertical = 2
 color = Color(0.100317664, 0.14562792, 0.16560552, 0.56078434)
 
 [node name="OptionsMenu" parent="." unique_id=756516751 instance=ExtResource("17_a1gy5")]
+visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]

@@ -24,15 +24,19 @@ subpixel_positioning = 0
 font = SubResource("SystemFont_0lhw3")
 font_size = 24
 
+[sub_resource type="LabelSettings" id="LabelSettings_as7wb"]
+font = ExtResource("12_15qhp")
+font_size = 44
+
 [sub_resource type="LabelSettings" id="LabelSettings_jjd2n"]
 font = ExtResource("12_15qhp")
 font_size = 44
 
 [sub_resource type="LabelSettings" id="LabelSettings_sd20g"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_as7wb"]
+[sub_resource type="LabelSettings" id="LabelSettings_jn86t"]
 font = ExtResource("9_jqmsc")
-font_size = 36
+font_size = 28
 
 [node name="Hud" type="Control" unique_id=781835399]
 process_mode = 3
@@ -75,6 +79,37 @@ offset_bottom = 52.0
 layout_mode = 0
 offset_right = 312.0
 offset_bottom = 40.0
+
+[node name="Info" type="VBoxContainer" parent="." unique_id=1445352928]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -264.0
+offset_top = -205.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+
+[node name="Score" type="Label" parent="Info" unique_id=1801758189]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "0 pts"
+label_settings = SubResource("LabelSettings_as7wb")
+horizontal_alignment = 2
+script = ExtResource("8_dyoe6")
+
+[node name="Stopwatch" type="Label" parent="Info" unique_id=713772242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "0.00 s"
+label_settings = SubResource("LabelSettings_jjd2n")
+horizontal_alignment = 2
+script = ExtResource("8_nvutd")
 
 [node name="Bars" type="VBoxContainer" parent="." unique_id=191135526]
 layout_mode = 0
@@ -124,18 +159,8 @@ stretch_margin_right = 1
 texture_under = ExtResource("2_sunxf")
 texture_progress = ExtResource("7_ngoot")
 
-[node name="Stopwatch" type="Label" parent="." unique_id=713772242]
-layout_mode = 0
-offset_left = 1075.0
-offset_top = 619.0
-offset_right = 1238.0
-offset_bottom = 696.0
-theme_override_font_sizes/font_size = 45
-text = "0.00 s"
-label_settings = SubResource("LabelSettings_jjd2n")
-script = ExtResource("8_nvutd")
-
 [node name="DebugInfo" type="Label" parent="." unique_id=1673410553]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -150,16 +175,23 @@ debug info"
 label_settings = SubResource("LabelSettings_sd20g")
 vertical_alignment = 2
 
-[node name="Score" type="Label" parent="." unique_id=1801758189]
-layout_mode = 0
-offset_left = 280.0
-offset_top = 16.0
-offset_right = 482.0
-offset_bottom = 84.0
+[node name="Controls" type="Label" parent="DebugInfo" unique_id=1443717131]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.5
+offset_top = -174.0
+offset_right = 258.5
+offset_bottom = -106.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 38
-text = "Score: 0"
-label_settings = SubResource("LabelSettings_as7wb")
-script = ExtResource("8_dyoe6")
+text = "H: teleport to skip tutorial (debug)"
+label_settings = SubResource("LabelSettings_jn86t")
+horizontal_alignment = 1
 
 [node name="MenuBackdrop" type="ColorRect" parent="." unique_id=760649412]
 visible = false

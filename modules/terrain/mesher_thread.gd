@@ -53,7 +53,7 @@ static func generate_mesh( vertices: PackedVector3Array, primitive_type: Mesh.Pr
 	#Create surface
 	var surface_tool: = SurfaceTool.new();
 	surface_tool.begin( primitive_type );
-	surface_tool.set_smooth_group( -1 );
+	#surface_tool.set_smooth_group( -1 );
 	
 	#Add vertices
 	for vertex in vertices:

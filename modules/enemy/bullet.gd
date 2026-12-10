@@ -83,17 +83,20 @@ func _physics_process(delta: float) -> void:
 	var flat_pos = start_pos.lerp(end_pos, t)
 	# Add the arc on top, 0 at the start and end, tallest at the midpoint
 	flat_pos.y += arc_height * 4.0 * t * (1.0 - t)
+	# Remember where the arrow was last frame
+	var last_pos = global_position
 	# Point the bullet the way it's moving
 	var direction = flat_pos - global_position
 	if direction.length_squared() > 0.0001 and abs(direction.normalized().y) < 0.99:
 		look_at(flat_pos, Vector3.UP)
 	global_position = flat_pos
 	
-	# Hit any living boid the arrow passes close to
+	# Hit any living boid the arrow passed close to since last frame
 	for boid in get_tree().get_nodes_in_group("boids"):
 		if boid.death_queued:
 			continue
-		if global_position.distance_to(boid.global_position) <= hit_radius:
+		var closest = Geometry3D.get_closest_point_to_segment(boid.global_position, last_pos, global_position)
+		if closest.distance_to(boid.global_position) <= hit_radius:
 			boid.kill_boid()
 			queue_free()
 			return

@@ -39,7 +39,8 @@ func set_chunk() -> void:
 	chunk.position = chunk_library.get_chunk_global_size() * Vector3( -0.5, 0, -0.5 );
 	add_child( chunk );
 	chunk.set_terrain_material( chunk_library.terrain_material );
-	chunk.create( chunk_definition, ChunkGenState.new( terrain_seed, chunk_library.terrain_sampler ), true );
+	var state: = ChunkGenState.new( terrain_seed, chunk_library.terrain_sampler );
+	chunk.create( chunk_definition, state, chunk_library.get_decorator_set( state ), true );
 	
 	# Freeze chunk
 	chunk.process_mode = Node.PROCESS_MODE_DISABLED;
@@ -129,7 +130,7 @@ func _process( delta: float ) -> void:
 	# Point to selected object
 	if %ObjectSubmenu.object_data:
 		var object_data = %ObjectSubmenu.object_data;
-		var object_position = chunk.global_position + chunk.get_position_of_object( object_data, false, false );
+		var object_position = chunk.global_position + chunk.get_position_of_object( object_data, chunk_library.terrain_sampler, false, false );
 		var screen_position = %Camera.unproject_position( object_position );
 		%ObjectPointer.set_point_position( 0, screen_position - %ObjectPointer.get_parent().global_position );
 		%ObjectPointer.visible = not %Camera.is_position_behind( object_position );
@@ -158,6 +159,9 @@ func _set_direction_hint_XP() -> void:
 
 func _set_direction_hint_XN() -> void:
 	%DirectionHintPlane.rotation.y = PI/2;
+
+func _set_test_seed( value: int ) -> void:
+	terrain_seed = value;
 
 
 

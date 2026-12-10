@@ -69,3 +69,5 @@ enum FLOCK_STATE {
 @export var flock_state: FLOCK_STATE = FLOCK_STATE.FLYING
 
 @export var landing_angle : float = 45
+
+@export var attack_cooldown : float = 0.7

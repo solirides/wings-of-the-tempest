@@ -15,6 +15,8 @@ class_name Flock
 
 @export var water_depletion_rate: float = 4.0
 @export var swooping_water_muliplier: float = 5.0
+@export var coh_decrease_rate: float = 0.1
+@export var align_decrease_rate: float = 0.1
 
 @export var num_boids: int = 10
 @export var spawn_radius: float = 10.0
@@ -107,11 +109,15 @@ func handle_repel_request(state: bool = (boid_properties.flock_state != BoidProp
 	print("I'm changing scatter states")
 
 func handle_swoop_request(should_swoop: bool) -> void:
-	var is_flying: bool = (boid_properties.flock_state == BoidProperties.FLOCK_STATE.FLYING)
+	var is_flying: bool = (boid_properties.flock_state == BoidProperties.FLOCK_STATE.FLYING || 
+		boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING )
 	
 	if should_swoop:
 		if !is_flying:
 			return
+		if boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
+			# disable scattering before swooping
+			handle_repel_request(false)
 		print("The boids are supposed to land now.")
 		Audio.play_sfx_track("swoop")
 		Global.camera.shaders.change_vignette_color(Color(0,0,0,1))
@@ -120,7 +126,7 @@ func handle_swoop_request(should_swoop: bool) -> void:
 		boid_properties.flock_state = BoidProperties.FLOCK_STATE.SWOOPING
 		land_goal = flock_goal
 	else:
-		if is_flying:
+		if boid_properties.flock_state != BoidProperties.FLOCK_STATE.SWOOPING:
 			return
 		global_position.y = boid_properties.flockMaxHeight
 		Global.camera.shaders.enable_vignette(false)
@@ -155,6 +161,13 @@ func _process(delta: float) -> void:
 	update_cursor()
 
 func update_cursor():
+	
+	if Global.end_screen_triggered:
+		flock_goal = Vector3.FORWARD * 9999;
+		if cursor: 
+			cursor.hide();
+		return;
+	
 	flock_goal = get_cursor_pos()
 	#global_position = get_cursor_pos()
 	if cursor:
@@ -167,6 +180,8 @@ func _physics_process(delta: float) -> void:
 			flock_landed()
 		BoidProperties.FLOCK_STATE.FLYING, BoidProperties.FLOCK_STATE.SCATTERING:
 			hydration -= delta * water_depletion_rate
+			boid_properties.cohesion_weight.value -= delta * coh_decrease_rate
+			boid_properties.alignment_weight.value -= delta * align_decrease_rate
 	
 	if enable_hunger_effects:
 		process_hunger(delta)
@@ -266,3 +281,8 @@ func transfer_boids_to_flock(flock: Flock):
 	for boid in boid_references:
 		#print("transferring boid %s" % boid)
 		boid.transfer_to_flock(flock)
+
+func teleport_flock(target_position: Vector3) -> void:
+	var displacement = target_position - get_center_of_mass()
+	for boid in all_boids:
+		boid.global_position += displacement

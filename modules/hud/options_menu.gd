@@ -12,6 +12,10 @@ func _on_back_pressed() -> void:
 	#self.visible = false
 
 func _on_visibility_changed() -> void:
+	# set options to current value
+	
+	#%Hats.toggle_mode = Global.hat_mania
+	
 	if Global.camera:
 		%CameraModeOption.selected = %CameraModeOption.get_item_index(Global.camera.lock_to_axis == true)
 
@@ -34,3 +38,7 @@ func _on_sfx_slider_value_changed(value: float) -> void:
 	var db = -60 + 60 * value / 100.0
 	Audio.set_bus_volume("Sfx", db)
 	print(AudioServer.get_bus_volume_db(2))
+
+func _on_hats_toggled(toggled_on: bool) -> void:
+	Global.hat_mania = toggled_on
+	#print(Global.hat_mania)

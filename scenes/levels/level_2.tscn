@@ -1,16 +1,16 @@
-[gd_scene format=3 uid="uid://bb71fih2omdc8"]
+[gd_scene format=3 uid="uid://by505pfqysa51"]
 
-[ext_resource type="PackedScene" uid="uid://d3mpcfi2m2o0v" path="res://modules/camera/camera.tscn" id="1_7n1yb"]
-[ext_resource type="Script" uid="uid://4kq8akwlf2yl" path="res://modules/global/level.gd" id="1_ghvtn"]
-[ext_resource type="PackedScene" uid="uid://p7nyl4088ndh" path="res://modules/flock/flock.tscn" id="2_jr17i"]
-[ext_resource type="Resource" uid="uid://mlgjjc1jn4gr" path="res://assets/data/terrain/chunk libaries/level_1.tres" id="5_0lhw3"]
-[ext_resource type="PackedScene" uid="uid://geh1ds7gqhgf" path="res://modules/hud/hud.tscn" id="7_fxajv"]
-[ext_resource type="PackedScene" uid="uid://dan4yb6n1bkxe" path="res://scenes/storm/storm.tscn" id="19_c2dwa"]
-[ext_resource type="Script" uid="uid://bftxduhaltc0m" path="res://modules/global/stat_modifier.gd" id="20_06ebd"]
-[ext_resource type="Script" uid="uid://bt145qipdjfhd" path="res://modules/terrain/generator/chunk_generator.gd" id="20_r87tm"]
-[ext_resource type="Script" uid="uid://bv8nqa5kn647" path="res://modules/global/stat.gd" id="21_8v8ov"]
-[ext_resource type="Script" uid="uid://dstx1f47q2ki1" path="res://modules/flock/player_bird/boid_properties.gd" id="22_8m3jb"]
-[ext_resource type="Script" uid="uid://dix41rhkmpueh" path="res://modules/global/ambient_audio.gd" id="25_8m3jb"]
+[ext_resource type="Script" uid="uid://4kq8akwlf2yl" path="res://modules/global/level.gd" id="1_f8lqa"]
+[ext_resource type="PackedScene" uid="uid://geh1ds7gqhgf" path="res://modules/hud/hud.tscn" id="2_ucjii"]
+[ext_resource type="Script" uid="uid://dix41rhkmpueh" path="res://modules/global/ambient_audio.gd" id="3_nf6tq"]
+[ext_resource type="Script" uid="uid://bt145qipdjfhd" path="res://modules/terrain/generator/chunk_generator.gd" id="4_pdeij"]
+[ext_resource type="Resource" uid="uid://jr30dwg8v05i" path="res://assets/data/terrain/chunk libaries/level_2.tres" id="5_nt80m"]
+[ext_resource type="PackedScene" uid="uid://dan4yb6n1bkxe" path="res://scenes/storm/storm.tscn" id="6_405qg"]
+[ext_resource type="PackedScene" uid="uid://p7nyl4088ndh" path="res://modules/flock/flock.tscn" id="7_jxupv"]
+[ext_resource type="Script" uid="uid://bftxduhaltc0m" path="res://modules/global/stat_modifier.gd" id="8_g8yep"]
+[ext_resource type="Script" uid="uid://bv8nqa5kn647" path="res://modules/global/stat.gd" id="9_mc6n2"]
+[ext_resource type="Script" uid="uid://dstx1f47q2ki1" path="res://modules/flock/player_bird/boid_properties.gd" id="10_yah7m"]
+[ext_resource type="PackedScene" uid="uid://d3mpcfi2m2o0v" path="res://modules/camera/camera.tscn" id="11_2vljj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_06ebd"]
 sky_top_color = Color(0.6394856, 0.76958525, 0.81879675, 1)
@@ -28,147 +28,147 @@ volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 
 [sub_resource type="Resource" id="Resource_1gdhe"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "alignment_weight"
 description = ""
 base_value = 0.0
 value = 1.0
 
 [sub_resource type="Resource" id="Resource_s3crn"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "cam_moving_weight"
 description = ""
 base_value = 1.2
 value = 1.2
 
 [sub_resource type="Resource" id="Resource_45mk7"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "cohesion_weight"
 description = ""
 base_value = 2.0
 value = 2.0
 
 [sub_resource type="Resource" id="Resource_vfkmt"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "flee_duration"
 description = ""
 base_value = 3.0
 value = 3.0
 
 [sub_resource type="Resource" id="Resource_fgy5t"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "flee_weight"
 description = ""
 base_value = 2.1
 value = 2.1
 
 [sub_resource type="Resource" id="Resource_qodog"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "goal_weight"
 description = ""
 base_value = 1.2
 value = 1.2
 
 [sub_resource type="Resource" id="Resource_rt066"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "min_speed"
 description = ""
 base_value = 3.0
 value = 3.0
 
 [sub_resource type="Resource" id="Resource_af74n"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "minimum_group_size"
 description = ""
 base_value = 5.0
 value = 5.0
 
 [sub_resource type="Resource" id="Resource_ie0qw"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "perception_range"
 description = ""
 base_value = 8.0
 value = 8.0
 
 [sub_resource type="Resource" id="Resource_iy62o"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "personal_space"
 description = ""
 base_value = 4.0
 value = 4.0
 
 [sub_resource type="Resource" id="Resource_a5k2f"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "repel_radius"
 description = ""
 base_value = 5.0
 value = 5.0
 
 [sub_resource type="Resource" id="Resource_j30x2"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "repel_weight"
 description = ""
 base_value = 5.0
 value = 5.0
 
 [sub_resource type="Resource" id="Resource_so1i6"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "rotation_smoothness"
 description = ""
 base_value = 24.0
 value = 8.0
 
 [sub_resource type="Resource" id="Resource_ut4nd"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "seperate_weight"
 description = ""
 base_value = 4.0
 value = 4.0
 
 [sub_resource type="Resource" id="Resource_xe581"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "speed"
 description = ""
 base_value = 12.0
 value = 12.0
 
 [sub_resource type="Resource" id="Resource_fmkhg"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "speed_scale_exp"
 description = ""
 base_value = 0.3
 value = 0.3
 
 [sub_resource type="Resource" id="Resource_qdac5"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "spin_weight"
 description = ""
 base_value = 0.0
 value = 1.0
 
 [sub_resource type="Resource" id="Resource_c8xid"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "stay_on_screen_weight"
 description = ""
 base_value = 2.0
 value = 2.0
 
 [sub_resource type="Resource" id="Resource_aodxh"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "steering_smoothness"
 description = ""
 base_value = 8.0
 value = 8.0
 
 [sub_resource type="Resource" id="Resource_i67mf"]
-script = ExtResource("21_8v8ov")
+script = ExtResource("9_mc6n2")
 name = "steering_strength"
 description = ""
 base_value = 8.0
 value = 8.0
 
 [sub_resource type="Resource" id="Resource_otekq"]
-script = ExtResource("22_8m3jb")
+script = ExtResource("10_yah7m")
 speed = SubResource("Resource_xe581")
 min_speed = SubResource("Resource_rt066")
 speed_scale_exp = SubResource("Resource_fmkhg")
@@ -191,6 +191,7 @@ rotation_smoothness = SubResource("Resource_so1i6")
 steering_strength = SubResource("Resource_i67mf")
 steering_mode = 1
 flockMaxHeight = 0.0
+attack_cooldown = null
 metadata/_custom_type_script = "uid://dstx1f47q2ki1"
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_f24ow"]
@@ -200,13 +201,13 @@ plane = Plane(1, 0, 0, 0)
 plane = Plane(-1, 0, 0, 0)
 
 [node name="Level" type="Node3D" unique_id=1031030702]
-script = ExtResource("1_ghvtn")
+script = ExtResource("1_f8lqa")
 metadata/_custom_type_script = "uid://4kq8akwlf2yl"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1513656914]
 layer = 10
 
-[node name="Hud" parent="CanvasLayer" unique_id=719202679 instance=ExtResource("7_fxajv")]
+[node name="Hud" parent="CanvasLayer" unique_id=719202679 instance=ExtResource("2_ucjii")]
 mouse_filter = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=641059559]
@@ -219,22 +220,22 @@ light_energy = 0.5
 shadow_enabled = true
 
 [node name="AmbientAudio" type="Node" parent="." unique_id=599800223]
-script = ExtResource("25_8m3jb")
+script = ExtResource("3_nf6tq")
 metadata/_custom_type_script = "uid://dix41rhkmpueh"
 
 [node name="ChunkGenerator" type="Node3D" parent="." unique_id=74537442 node_paths=PackedStringArray("tracked_node")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -8, 0)
-script = ExtResource("20_r87tm")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -8, 64)
+script = ExtResource("4_pdeij")
 tracked_node = NodePath("../Camera")
-tracking_buffer = 192.0
-library = ExtResource("5_0lhw3")
+tracking_buffer = 256.0
+library = ExtResource("5_nt80m")
 direction = Vector3(0, 0, -1)
 metadata/_custom_type_script = "uid://bt145qipdjfhd"
 
-[node name="Storm" parent="." unique_id=904228582 instance=ExtResource("19_c2dwa")]
+[node name="Storm" parent="." unique_id=904228582 instance=ExtResource("6_405qg")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 132)
 
-[node name="Flock" parent="." unique_id=1876045196 node_paths=PackedStringArray("camera_controller") instance=ExtResource("2_jr17i")]
+[node name="Flock" parent="." unique_id=1876045196 node_paths=PackedStringArray("camera_controller") instance=ExtResource("7_jxupv")]
 camera_controller = NodePath("../Camera")
 starve_rate = 0.04
 boid_properties = SubResource("Resource_otekq")
@@ -242,7 +243,7 @@ boid_properties = SubResource("Resource_otekq")
 [node name="SubFlock" parent="Flock" index="3" unique_id=1838721350 node_paths=PackedStringArray("camera_controller")]
 camera_controller = NodePath("../../Camera")
 
-[node name="Camera" parent="." unique_id=1488927985 instance=ExtResource("1_7n1yb")]
+[node name="Camera" parent="." unique_id=1488927985 instance=ExtResource("11_2vljj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 4.999996, 4, -1.0000019)
 edge_margin = 100.0
 cam_speed = 25.0
@@ -250,64 +251,14 @@ cam_zoom = 20.0
 min_zoom = 1.0
 max_zoom = 30.0
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=113438209]
+[node name="WorldBoundaries" type="StaticBody3D" parent="." unique_id=113438209]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2050048815]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundaries" unique_id=2050048815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_f24ow")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=203284591]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="WorldBoundaries" unique_id=203284591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_do3hi")
-
-[node name="TutorialPrompts" type="Node3D" parent="." unique_id=2000486383]
-
-[node name="Mouse" type="Label3D" parent="TutorialPrompts" unique_id=1392387939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
-billboard = 1
-text = "Guide your flock
-with your mouse"
-font_size = 200
-outline_size = 40
-
-[node name="Split" type="Label3D" parent="TutorialPrompts" unique_id=963680286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -41.837193)
-billboard = 1
-text = "Tap right click:
-split the flock"
-font_size = 200
-outline_size = 40
-
-[node name="Split2" type="Label3D" parent="TutorialPrompts" unique_id=220775213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -69.60538)
-billboard = 1
-text = "Hold right click:
-merge the flock"
-font_size = 200
-outline_size = 40
-
-[node name="Swoop" type="Label3D" parent="TutorialPrompts" unique_id=635911259]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -139.17001)
-billboard = 1
-text = "Hold left click:
-swooooop"
-font_size = 200
-outline_size = 40
-
-[node name="Scatter" type="Label3D" parent="TutorialPrompts" unique_id=1285080895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -109.70211)
-billboard = 1
-text = "Tap left click:
-scatter the flock"
-font_size = 200
-outline_size = 40
-
-[node name="Zoom" type="Label3D" parent="TutorialPrompts" unique_id=1201826041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -169.702)
-billboard = 1
-text = "'[' and ']' or scroll wheel:
-zoom camera"
-font_size = 200
-outline_size = 40
 
 [editable path="Flock"]

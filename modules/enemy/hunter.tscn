@@ -11,6 +11,10 @@ albedo_color = Color(1, 0.36766997, 0.361507, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_6olrb"]
 size = Vector3(0.1, 0.1, 2)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6lmcw"]
+radius = 1.2
+height = 7.6233535
+
 [node name="Hunter" type="RigidBody3D" unique_id=431166771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
 freeze = true
@@ -32,3 +36,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 [node name="AimIndicator" type="MeshInstance3D" parent="." unique_id=1214064264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1)
 mesh = SubResource("BoxMesh_6olrb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1969929691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2021768, 0)
+shape = SubResource("CapsuleShape3D_6lmcw")

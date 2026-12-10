@@ -9,7 +9,7 @@ signal chosen( file: String );
 func _text_input_toggled( toggled_on: bool ) -> void:
 	%ScrollContainer.set_deferred( "visible", toggled_on );
 	if toggled_on:
-		create_suggestion_buttons( get_suggestions( "" ) );
+		create_suggestion_buttons( get_suggestions( %TextInput.text ) );
 
 func _text_input_changed( new_text: String ) -> void:
 	
@@ -92,11 +92,10 @@ func get_suggestions_from_directory( directory_path: String ) -> Array[ String ]
 
 func get_suggestions( current_path: String ) -> Array[ String ]:
 	
-	var result = get_suggestions_from_directory( current_path );
-	for suggestion in get_suggestions_from_directory( default_directory ):
-		if not suggestion in result:
-			result.push_back( suggestion );
-	return result;
+	if current_path == "":
+		return get_suggestions_from_directory( default_directory );
+	
+	return get_suggestions_from_directory( current_path );
 
 func create_suggestion_buttons( suggestions: Array ) -> void:
 	
@@ -113,4 +112,4 @@ func create_suggestion_buttons( suggestions: Array ) -> void:
 func fill_suggestion( suggestion: String ) -> void:
 	%TextInput.text = suggestion;
 	_text_input_changed( suggestion );
-	%TextInput.release_focus();
+	%TextInput.grab_focus.call_deferred();

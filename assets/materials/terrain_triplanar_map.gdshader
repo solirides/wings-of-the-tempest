@@ -1,6 +1,8 @@
 shader_type spatial;
+render_mode vertex_lighting;
 
 uniform sampler2D tex;
+uniform vec3 shade_color: source_color;
 
 uniform vec4 tex_region = vec4( 0.0, 0.0, 1.0, 1.0 );
 uniform vec2 tex_scale  = vec2( 1.0, 1.0 );
@@ -31,4 +33,7 @@ void fragment() {
 		ALBEDOx * world_normal.x * world_normal.x + 
 		ALBEDOy * world_normal.y * world_normal.y + 
 		ALBEDOz * world_normal.z * world_normal.z;
+	
+	float shade = dot( world_normal, vec3( 1.0, 0.0, 0.0 ) ) * 0.5 + 0.5;
+	ALBEDO = mix( ALBEDO, shade_color, shade );
 }

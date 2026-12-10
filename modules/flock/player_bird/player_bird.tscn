@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://b6gylk13xq7rl" path="res://assets/models/bird_v1.2.glb" id="2_eylny"]
 [ext_resource type="Script" uid="uid://tgjwfd2oshcy" path="res://modules/global/anim_player.gd" id="3_wnlco"]
 [ext_resource type="Script" uid="uid://p6m5px3ayr8v" path="res://modules/flock/player_bird/landing.gd" id="5_wnlco"]
+[ext_resource type="Texture2D" uid="uid://b1ljh7obo1kba" path="res://assets/textures/calebhat.png" id="5_wp010"]
+[ext_resource type="Script" uid="uid://dqutplhxm5yfs" path="res://modules/flock/player_bird/hat.gd" id="6_wp010"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eylny"]
 
@@ -31,6 +33,8 @@ axis_lock_linear_y = true
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
+contact_monitor = true
+max_contacts_reported = 2
 script = ExtResource("1_25rpd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=801781277]
@@ -66,3 +70,15 @@ script = ExtResource("5_wnlco")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76406133, 0)
 mesh = SubResource("PrismMesh_6lmcw")
 surface_material_override/0 = SubResource("StandardMaterial3D_wnlco")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=1249820980]
+wait_time = 0.5
+one_shot = true
+
+[node name="Hat" type="Sprite3D" parent="." unique_id=1522289727]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0.43971324, -0.774572)
+billboard = 1
+texture = ExtResource("5_wp010")
+script = ExtResource("6_wp010")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

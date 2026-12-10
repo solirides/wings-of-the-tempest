@@ -75,9 +75,12 @@ func _ready() -> void:
 	set_notify_transform( true );
 
 func _input(event: InputEvent) -> void:
+	
+	if not Global.dev_mode:
+		return;
+	
 	if event.is_action_pressed("free_cam"):
-		if Global.dev_mode:
-			toggle_free_cam()
+		toggle_free_cam()
 		#print("free cam disabled for now")
 	if free_cam_mode == true and event is InputEventMouseMotion:
 		# yaw
@@ -104,6 +107,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	if Global.end_screen_triggered:
+		return;
+	
 	if free_cam_mode:
 		_free_cam_movement(delta)
 	else:

@@ -20,9 +20,3 @@ func zoom_pulse(magnitude: float = -4, duration: float = 0.3, ratio: float = 3):
 	tween = create_tween().set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(camera_node, "fov", base_fov + magnitude, duration * 1/(ratio + 1) ).set_ease(Tween.EASE_OUT)
 	tween.tween_property(camera_node, "fov", base_fov, duration * ratio/(ratio + 1) ).set_ease(Tween.EASE_IN_OUT)
-	
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug_1"):
-		print("debug pressed")
-		zoom_pulse()

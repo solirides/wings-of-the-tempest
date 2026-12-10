@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://beaqdh8tpqpse"]
+
+[ext_resource type="Script" uid="uid://bh87rke3owanb" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_crau7"]
+[ext_resource type="Script" uid="uid://cks7psb1tg0ob" path="res://modules/terrain/generator/chunk_definition.gd" id="2_733ww"]
+[ext_resource type="Resource" uid="uid://cruo3haxltsqw" path="res://assets/data/terrain/objects/water_full.tres" id="2_wwqdk"]
+[ext_resource type="Script" uid="uid://hn4a0fyr272r" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="3_wwqdk"]
+
+[sub_resource type="Resource" id="Resource_8oj5t"]
+script = ExtResource("1_crau7")
+object = ExtResource("2_wwqdk")
+
+[resource]
+script = ExtResource("2_733ww")
+terrain_size = Vector3i(16, 16, 16)
+terrain_scale = Vector3(4, 1, 4)
+terrain_decorator_height = 6
+terrain_accessible_height = 8
+objects = Array[ExtResource("1_crau7")]([SubResource("Resource_8oj5t")])

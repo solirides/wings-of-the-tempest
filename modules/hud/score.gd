@@ -11,4 +11,4 @@ func _process(delta: float) -> void:
 	pass
 	
 func UpdateScore() -> void:
-	text = "Score: " + str(Global.score)
+	text = "%d pts" % Global.score;
