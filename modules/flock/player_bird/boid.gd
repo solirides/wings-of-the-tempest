@@ -100,6 +100,10 @@ func _physics_process(delta: float) -> void:
 	if !death_queued:
 		apply_soft_collision(delta)
 		boid_movement(delta)
+		# Only use this script to affect boid-like movement.
+		# Swooping is handled in the Landing script
+		if properties.flock_state != BoidProperties.FLOCK_STATE.SWOOPING:
+			boid_movement(delta)
 
 func _on_food_detector_area_entered(area: Area3D) -> void:
 	# Area3D is a child of the Food root node
@@ -151,19 +155,18 @@ func STAY_ON_SCREEN() -> Vector3 :
 	force.y = 0
 	return force.normalized()
 
-#I see, I'm going to change this so that if they get within this repel radius, they call the "flee" function, which forces the boid to fly a set distance 180 
 func repel() -> Vector3:
 	var offset := global_position - flock.flock_goal
 	offset.y = 0
 	var distance := offset.length()
 	
-	if distance > properties.repel_radius.value or distance < 0.001:
-		return Vector3.ZERO
+	#if distance > properties.repel_radius.value or distance < 0.001:
+		#return Vector3.ZERO
 	
-	if not properties.is_fleeing:
-		properties.is_fleeing = true
-		properties.flee_timer = properties.flee_duration.value
-		properties.flee_direction = offset.normalized() 
+	#if not properties.is_fleeing:
+		#properties.is_fleeing = true
+		#properties.flee_timer = properties.flee_duration.value
+		#properties.flee_direction = offset.normalized() 
 	#if is_nan(offset.x):
 		#print(offset)
 		#print(global_position)
@@ -478,3 +481,7 @@ func _on_body_entered(body: Node) -> void:
 			body.take_damage(20)
 			attack_cooldown_timer.start(properties.attack_cooldown)
 			print("boid attacks enemy")
+			
+	if body.is_in_group("water"):
+		# refill hydration
+		flock.give_proportional_hydration(1, 0.02)

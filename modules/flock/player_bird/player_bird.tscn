@@ -71,7 +71,7 @@ wait_time = 0.5
 one_shot = true
 
 [node name="Hat" type="Sprite3D" parent="." unique_id=1522289727]
-transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0.43971324, -0.774572)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.43971324, -0.774572)
 billboard = 1
 texture = ExtResource("5_wp010")
 script = ExtResource("6_wp010")

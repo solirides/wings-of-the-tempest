@@ -116,8 +116,8 @@ func _on_swoop_input_timer_timeout():
 	print("swoop action timeout")
 	# LONG INPUT DOWN
 	swoop_action_short = false
+	handle_repel_request(false)
 	handle_swoop_request(true)
-	
 	Global.camera.fov_effect.zoom_pulse(-2, 0.3, 2)
 	
 func _on_swoop_duration_timeout():

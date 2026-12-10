@@ -29,8 +29,11 @@ func _physics_process(delta: float) -> void:
 				#boid.properties.min_speed.value = 5
 				current_state = STATE.RISING
 		BoidProperties.FLOCK_STATE.SWOOPING:
-			if last_flock_state == BoidProperties.FLOCK_STATE.FLYING || last_flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
+			if last_flock_state == BoidProperties.FLOCK_STATE.FLYING \
+			or last_flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
 				current_state = STATE.LANDING
+				boid.linear_velocity = Vector3.ZERO
+				boid.angular_velocity = Vector3.ZERO
 		_:
 			# if scattering
 			current_state = STATE.FLYING
@@ -60,7 +63,7 @@ func landing(delta: float) -> void:
 	var original_angle : Basis = boid.global_basis
 	
 	var new_rotation: = rotation.rotated( original_angle.x.normalized(), -target_pitch_rad );
-	rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
+	rotation = rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
 	
 	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
 	#boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
@@ -78,7 +81,7 @@ func rising(delta: float) -> void:
 	var original_angle : Basis = boid.global_basis
 	
 	var new_rotation: = rotation.rotated( original_angle.x, -target_pitch_rad );
-	rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
+	rotation = rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
 	
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z
