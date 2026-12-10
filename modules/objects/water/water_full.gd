@@ -8,7 +8,7 @@ func _ready() -> void:
 		var size: = chunk.get_global_size();
 		
 		%Mesh.mesh.size = Vector2( size.x, size.z );
-		#%Mesh.mesh.center_offset = size * Vector3( 0.5, 0, 0.5 );
+		%Mesh.mesh.center_offset = size * Vector3( 0.5, 0, 0.5 );
 		%Mesh.mesh.subdivide_width = max( 0, size.x - 1 );
 		%Mesh.mesh.subdivide_depth = max( 0, size.z - 1 );
 		
