@@ -174,11 +174,11 @@ func get_position_of_object( object_data: ChunkObjectData, chunk_sampler: ChunkT
 	object_pos[ chunk_sampler.get_minor_axis() / 2 ] += chunk_sampler.get_deviation_on_minor_axis( Vector3( object_pos.x, 0, object_pos.y ) );
 	
 	# Flip x axis if necessary
-	if mirror_x:
+	if mirror_x and object_data.object.allow_mirroring:
 		object_pos.x = get_global_size().x - object_pos.x;
 	
 	# Flip z axis if necessary
-	if mirror_z:
+	if mirror_z and object_data.object.allow_mirroring:
 		object_pos.y = get_global_size().z - object_pos.y;
 	
 	# Initial height
