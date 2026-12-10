@@ -20,6 +20,8 @@ func _physics_process(delta: float) -> void:
 	if boid == null:
 		queue_free()
 		return
+	if boid.death_queued:
+		return
 	match boid.properties.flock_state:
 		BoidProperties.FLOCK_STATE.FLYING:
 			if last_flock_state == BoidProperties.FLOCK_STATE.SWOOPING:
@@ -66,7 +68,7 @@ func landing(delta: float) -> void:
 	var target_basis : Basis = reference_basis * Basis(Vector3.RIGHT, -target_pitch_rad)
 
 	var weight = clampf(boid.properties.rotation_smoothness.value * delta, 0.0, 1.0)
-	boid.global_basis = boid.global_basis.slerp(target_basis, weight).orthonormalized()
+	boid.global_basis = boid.global_basis.slerp(target_basis.orthonormalized(), weight).orthonormalized()
 	
 	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
 	#boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
@@ -85,11 +87,15 @@ func landing(delta: float) -> void:
 	
 	
 func rising(delta: float) -> void:
-	var target_pitch_rad : float = deg_to_rad(45)
-	var original_angle : Basis = boid.global_basis
+	var euler := boid.global_basis.get_euler()
+	euler.x = 0.0
+	var reference_basis = Basis.from_euler(euler)
+	var target_pitch_rad : float = deg_to_rad(boid.properties.landing_angle)
+	var target_basis : Basis = reference_basis * Basis(Vector3.RIGHT, target_pitch_rad)
+
+	var weight = clampf(boid.properties.rotation_smoothness.value * delta, 0.0, 1.0)
+	boid.global_basis = boid.global_basis.slerp(target_basis.orthonormalized(), weight).orthonormalized()
 	
-	var new_rotation: = rotation.rotated( original_angle.x, -target_pitch_rad );
-	rotation = rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
 	
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z
