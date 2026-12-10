@@ -31,6 +31,7 @@ volumetric_fog_density = 0.0
 script = ExtResource("21_8v8ov")
 name = "alignment_weight"
 description = ""
+base_value = 0.0
 value = 1.0
 
 [sub_resource type="Resource" id="Resource_s3crn"]
