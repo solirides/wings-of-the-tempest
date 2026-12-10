@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://cjh61ei0bgdbq"]
 
 [ext_resource type="Script" uid="uid://bh87rke3owanb" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_8msd5"]
-[ext_resource type="Resource" uid="uid://byuuv2mjgurfn" path="res://assets/data/terrain/objects/water_small.tres" id="3_pjv2n"]
+[ext_resource type="Resource" uid="uid://byuuv2mjgurfn" path="res://assets/data/terrain/objects/water_shallow.tres" id="3_pjv2n"]
 [ext_resource type="Script" uid="uid://cks7psb1tg0ob" path="res://modules/terrain/generator/chunk_definition.gd" id="4_ejk2p"]
 [ext_resource type="Resource" uid="uid://ubms0ox60udt" path="res://assets/data/terrain/terrain modifiers/river.tres" id="5_8msd5"]
 [ext_resource type="Script" uid="uid://hn4a0fyr272r" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="5_f8r1q"]
