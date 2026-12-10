@@ -1,7 +1,7 @@
 extends Node3D
 class_name Chunk
 
-static var heightmap_debug_material: StandardMaterial3D = preload( "res://modules/terrain/test assets/heightmap_debug.tres" );
+static var heightmap_debug_material: StandardMaterial3D = preload( "res://assets/materials/heightmap_debug.tres" );
 
 static var all: Array[ Chunk ];
 
@@ -78,6 +78,9 @@ func create_heightmap_at_position( index: int, scalar_field: Array3D, height: in
 	
 	var horizontal = this_heightmap.get_position_at( index );
 	
+	# Init zero
+	this_heightmap.set_at( horizontal, 0 );
+	
 	# Remember previous scalar
 	var prev_val: float;
 	
@@ -123,6 +126,7 @@ func create_heightmap_mesh( this_heightmap: Array3D, resolution: float ) -> void
 			vertices.append( pos * scale );
 	
 	var mesh: = await MesherThread.generate_mesh_on_thread( vertices, Mesh.PrimitiveType.PRIMITIVE_POINTS );
+	mesh.surface_set_material( 0, heightmap_debug_material );
 	heightmap_mesh_instance.set_deferred( "mesh", mesh );
 
 ## Create objects for this chunk based on a list of object instance data
@@ -217,7 +221,7 @@ func create( definition: ChunkDefinition, state: ChunkGenState, extra_objects: A
 	create_terrain_mesh( terrain_data );
 	
 	# DEBUG
-	#chunk.create_heightmap_mesh( chunk.heightmap_terrain, 4 );
+	#get_tree().create_timer( 1.0 ).timeout.connect( create_heightmap_mesh.bind( heightmap_terrain, 4 ), CONNECT_ONE_SHOT );
 
 func _ready() -> void:
 	

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://byuuv2mjgurfn"]
+
+[ext_resource type="PackedScene" uid="uid://bcpxd4qvjp2q2" path="res://modules/objects/water/water_small.tscn" id="1_5aaky"]
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_nflyo"]
+
+[resource]
+script = ExtResource("2_nflyo")
+name = "Water (Small)"
+scene = ExtResource("1_5aaky")
+height_offset = 0.5
+metadata/_custom_type_script = "uid://obk0gl5ybof4"

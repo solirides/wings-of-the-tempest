@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://p6m5px3ayr8v" path="res://modules/flock/player_bird/landing.gd" id="5_wnlco"]
 [ext_resource type="Texture2D" uid="uid://b1ljh7obo1kba" path="res://assets/textures/calebhat.png" id="5_wp010"]
 [ext_resource type="Script" uid="uid://dqutplhxm5yfs" path="res://modules/flock/player_bird/hat.gd" id="6_wp010"]
+[ext_resource type="Material" uid="uid://de3vvinfqhm5c" path="res://assets/materials/water_splash_particle.tres" id="8_xphsx"]
+[ext_resource type="QuadMesh" uid="uid://cirfis5bgq6xs" path="res://assets/models/splash_particle.tres" id="9_q8qw2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ppj06"]
 radius = 0.4
@@ -45,7 +47,7 @@ script = ExtResource("3_wnlco")
 
 [node name="FoodDetector" type="Area3D" parent="." unique_id=1302198398]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FoodDetector" unique_id=175697622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29537964)
@@ -75,5 +77,12 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.43971324, -0.77457
 billboard = 1
 texture = ExtResource("5_wp010")
 script = ExtResource("6_wp010")
+
+[node name="WaterSplashParticles" type="GPUParticles3D" parent="." unique_id=1465635467]
+unique_name_in_owner = true
+emitting = false
+one_shot = true
+process_material = ExtResource("8_xphsx")
+draw_pass_1 = ExtResource("9_q8qw2")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
