@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://nr6xyx2j81ly"]
+
+[ext_resource type="Script" uid="uid://c5y4ud6ssugc1" path="res://modules/flock/attack_particles.gd" id="1_5n2qs"]
+[ext_resource type="Texture2D" uid="uid://bp0lfwurvcg6x" path="res://assets/textures/death_particles.png" id="1_7qbyt"]
+
+[sub_resource type="Curve" id="Curve_h44xv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h44xv"]
+curve = SubResource("Curve_h44xv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6lmcw"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+damping_min = 0.3
+damping_max = 2.0
+scale_curve = SubResource("CurveTexture_h44xv")
+turbulence_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sd20g"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.5146667, 0.089999974, 1)
+albedo_texture = ExtResource("1_7qbyt")
+uv1_scale = Vector3(0.333, 1, 1)
+uv1_offset = Vector3(0.666, 0, 0)
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_f24ow"]
+material = SubResource("StandardMaterial3D_sd20g")
+size = Vector2(3, 3)
+
+[node name="AttackParticles" type="GPUParticles3D" unique_id=1258173646]
+amount = 15
+lifetime = 0.8
+explosiveness = 0.86
+process_material = SubResource("ParticleProcessMaterial_6lmcw")
+draw_pass_1 = SubResource("QuadMesh_f24ow")
+script = ExtResource("1_5n2qs")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

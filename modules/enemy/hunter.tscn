@@ -21,6 +21,7 @@ freeze = true
 freeze_mode = 1
 script = ExtResource("1_vu6l5")
 bullet_scene = ExtResource("2_07510")
+health = 40.0
 attack_speed = 4.0
 state = 3
 

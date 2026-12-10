@@ -19,6 +19,7 @@ transform = Transform3D(-0.95533586, -0.29552, -8.351817e-08, -0.29552, 0.955335
 freeze = true
 freeze_mode = 1
 script = ExtResource("1_kvbro")
+health = 80.0
 attack_speed = 0.5
 attack_range = 1.5
 

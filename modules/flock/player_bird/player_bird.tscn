@@ -82,6 +82,7 @@ script = ExtResource("6_wp010")
 [node name="WaterSplashParticles" type="GPUParticles3D" parent="." unique_id=1465635467]
 unique_name_in_owner = true
 emitting = false
+amount = 16
 one_shot = true
 process_material = ExtResource("8_xphsx")
 draw_pass_1 = ExtResource("9_q8qw2")

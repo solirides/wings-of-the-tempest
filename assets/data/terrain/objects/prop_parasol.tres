@@ -9,4 +9,5 @@ name = "Prop (Parasol)"
 scene = ExtResource("1_3hkn5")
 height_mode = 1
 fail_height = 1.0
+random_rotate = true
 metadata/_custom_type_script = "uid://obk0gl5ybof4"

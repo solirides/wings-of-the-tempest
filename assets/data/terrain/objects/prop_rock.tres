@@ -9,4 +9,5 @@ name = "Prop (Rock)"
 scene = ExtResource("1_g2afd")
 height_mode = 1
 fail_height = 0.5
+random_rotate = true
 metadata/_custom_type_script = "uid://obk0gl5ybof4"
