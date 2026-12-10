@@ -29,8 +29,8 @@ func get_health_percent() -> float:
 # Two different damage functions are defined here, one subtracts health directly and one subtracts a percentage
 # of the maximum health	
 func take_damage(damage: float, ignore_immunity_state: bool = false) -> void:
-	if (properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING || ignore_immunity_state == false):
-		# boid is currently immune to damage
+	# Boid is immune while swooping unless told to ignore it
+	if properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING and not ignore_immunity_state:
 		return
 	if (damage < 0 || health <= 0):
 		print("Invalid damage argument or health has reached zero")
