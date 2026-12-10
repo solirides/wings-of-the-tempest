@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://nivwum84khq5"]
+
+[ext_resource type="PackedScene" uid="uid://xk50b84vv0wi" path="res://modules/objects/props/beach_shells/starfish2.tscn" id="1_nfdo6"]
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_iu4ok"]
+
+[resource]
+script = ExtResource("2_iu4ok")
+name = "Shell"
+scene = ExtResource("1_nfdo6")
+height_mode = 1
+fail_height = 0.5
+random_rotate = true
+metadata/_custom_type_script = "uid://obk0gl5ybof4"

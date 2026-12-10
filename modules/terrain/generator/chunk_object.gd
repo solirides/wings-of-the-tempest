@@ -12,4 +12,5 @@ enum HeightMode {
 @export var height_mode: HeightMode;
 @export var height_offset: float;
 @export var fail_height: float;
+@export var random_rotate: bool = false;
 @export var property_overrides: Dictionary[ String, Variant ];

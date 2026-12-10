@@ -152,6 +152,10 @@ func create_objects( objects: Array[ ChunkObjectData ], chunk_sampler: ChunkTerr
 		if object_node.position.y < object_data.object.fail_height:
 			continue;
 		
+		# Random rotate
+		if object_data.object.random_rotate:
+			object_node.rotate_y( randf() * 2.0 * PI );
+		
 		# Add to chunk
 		add_child( object_node );
 
