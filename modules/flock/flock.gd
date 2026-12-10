@@ -13,8 +13,8 @@ class_name Flock
 @export var speed_penalty_interval: float = 0.1
 @export var min_hunger_speed_penalty: float = 0.7
 
-@export var water_depletion_rate: float = 2.0
-@export var swooping_water_muliplier: float = 8.0
+@export var water_depletion_rate: float = 0.5
+@export var swooping_water_muliplier: float = 20.0
 @export var coh_decrease_rate: float = 0.1
 @export var align_decrease_rate: float = 0.1
 
