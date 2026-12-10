@@ -169,12 +169,14 @@ func scuttle_toward(point: Vector3, speed: float, delta: float) -> bool:
 	
 	return false
 
-func ground_height_at(point: Vector3) -> float:
-	# Ray straight down onto the terrain, NAN if there is none
-	var hit := Chunk.intersect(point + Vector3.UP * step_height, point + Vector3.DOWN * 50.0, get_world_3d())
-	if hit.is_finite():
-		return hit.y + ground_offset
-	return NAN
+func ground_height_at( point: Vector3 ) -> float:
+	
+	var above_chunk: = Chunk.get_chunk_containing_global_position( point );
+	
+	if not above_chunk:
+		return NAN;
+	
+	return above_chunk.get_height_global( above_chunk.heightmap_accessibility, Vector2( point.x, point.z ) );
 
 func flat_distance(a: Vector3, b: Vector3) -> float:
 	# Distance along the ground, ignoring height
