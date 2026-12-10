@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3]
+
+[ext_resource type="Script" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_v1wto"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/tree_cluster_large.tres" id="2_j5rh4"]
+[ext_resource type="Script" path="res://modules/terrain/generator/chunk_definition.gd" id="3_1rd7q"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/berry_bush.tres" id="3_nrr1k"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/swoop_prompt.tres" id="4_081aj"]
+[ext_resource type="Script" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="4_nrr1k"]
+
+[sub_resource type="Resource" id="Resource_8ttwu"]
+script = ExtResource("1_v1wto")
+object = ExtResource("2_j5rh4")
+position = Vector2(-8, 16)
+
+[sub_resource type="Resource" id="Resource_q8bi7"]
+script = ExtResource("1_v1wto")
+object = ExtResource("2_j5rh4")
+position = Vector2(-8, 48)
+
+[sub_resource type="Resource" id="Resource_gdvw2"]
+script = ExtResource("1_v1wto")
+object = ExtResource("2_j5rh4")
+position = Vector2(72, 16)
+
+[sub_resource type="Resource" id="Resource_rv53s"]
+script = ExtResource("1_v1wto")
+object = ExtResource("2_j5rh4")
+position = Vector2(72, 48)
+
+[sub_resource type="Resource" id="Resource_m0bfs"]
+script = ExtResource("1_v1wto")
+object = ExtResource("3_nrr1k")
+position = Vector2(35, 25)
+
+[sub_resource type="Resource" id="Resource_hwjmu"]
+script = ExtResource("1_v1wto")
+object = ExtResource("3_nrr1k")
+position = Vector2(35, 30)
+
+[sub_resource type="Resource" id="Resource_uuk3d"]
+script = ExtResource("1_v1wto")
+object = ExtResource("3_nrr1k")
+position = Vector2(30, 25)
+
+[sub_resource type="Resource" id="Resource_k2xah"]
+script = ExtResource("1_v1wto")
+object = ExtResource("3_nrr1k")
+position = Vector2(30, 30)
+
+[sub_resource type="Resource" id="Resource_i33vh"]
+script = ExtResource("1_v1wto")
+object = ExtResource("4_081aj")
+position = Vector2(30, 25)
+
+[resource]
+script = ExtResource("3_1rd7q")
+terrain_size = Vector3i(16, 16, 16)
+terrain_scale = Vector3(4, 1, 4)
+terrain_decorator_height = 6
+terrain_accessible_height = 8
+objects = Array[ExtResource("1_v1wto")]([SubResource("Resource_8ttwu"), SubResource("Resource_q8bi7"), SubResource("Resource_gdvw2"), SubResource("Resource_rv53s"), SubResource("Resource_m0bfs"), SubResource("Resource_hwjmu"), SubResource("Resource_uuk3d"), SubResource("Resource_k2xah"), SubResource("Resource_i33vh")])

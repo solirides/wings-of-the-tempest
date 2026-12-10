@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://c84dv2l1p3iy7"]
+
+[ext_resource type="PackedScene" uid="uid://bajkixts3das8" path="res://modules/objects/prompt/prompt.tscn" id="1_f1vgf"]
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_rpr2p"]
+
+[resource]
+script = ExtResource("2_rpr2p")
+name = "TutorialMouse"
+scene = ExtResource("1_f1vgf")
+height_offset = 7.0
+property_overrides = Dictionary[String, Variant]({
+"text": "Watch out for enemies in the sky and ground!"
+})
+metadata/_custom_type_script = "uid://obk0gl5ybof4"

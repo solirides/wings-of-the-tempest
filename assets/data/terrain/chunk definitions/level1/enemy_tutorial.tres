@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3]
+
+[ext_resource type="Script" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_0o1lc"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/tree_cluster_large.tres" id="2_lk3jt"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/hawk_circle.tres" id="3_cjpsv"]
+[ext_resource type="Script" path="res://modules/terrain/generator/chunk_definition.gd" id="3_muy6u"]
+[ext_resource type="Script" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="4_cjpsv"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/hunter.tres" id="4_mwvpr"]
+[ext_resource type="Resource" path="res://assets/data/terrain/objects/enemy_prompt.tres" id="5_sulqo"]
+
+[sub_resource type="Resource" id="Resource_8ttwu"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("2_lk3jt")
+position = Vector2(-8, 16)
+
+[sub_resource type="Resource" id="Resource_q8bi7"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("2_lk3jt")
+position = Vector2(-8, 48)
+
+[sub_resource type="Resource" id="Resource_gdvw2"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("2_lk3jt")
+position = Vector2(72, 16)
+
+[sub_resource type="Resource" id="Resource_rv53s"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("2_lk3jt")
+position = Vector2(72, 48)
+
+[sub_resource type="Resource" id="Resource_u02rj"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("3_cjpsv")
+position = Vector2(35, 35)
+
+[sub_resource type="Resource" id="Resource_cvlgm"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("4_mwvpr")
+position = Vector2(35, 35)
+
+[sub_resource type="Resource" id="Resource_oymme"]
+script = ExtResource("1_0o1lc")
+object = ExtResource("5_sulqo")
+position = Vector2(35, 35)
+
+[resource]
+script = ExtResource("3_muy6u")
+terrain_size = Vector3i(16, 16, 16)
+terrain_scale = Vector3(4, 1, 4)
+terrain_decorator_height = 6
+terrain_accessible_height = 8
+objects = Array[ExtResource("1_0o1lc")]([SubResource("Resource_8ttwu"), SubResource("Resource_q8bi7"), SubResource("Resource_gdvw2"), SubResource("Resource_rv53s"), SubResource("Resource_u02rj"), SubResource("Resource_cvlgm"), SubResource("Resource_oymme")])

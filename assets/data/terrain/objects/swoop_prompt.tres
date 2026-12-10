@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://bmsen1dfbddnw"]
+
+[ext_resource type="PackedScene" uid="uid://bajkixts3das8" path="res://modules/objects/prompt/prompt.tscn" id="1_pbxgm"]
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_21niv"]
+
+[resource]
+script = ExtResource("2_21niv")
+name = "TutorialMouse"
+scene = ExtResource("1_pbxgm")
+height_offset = 7.0
+property_overrides = Dictionary[String, Variant]({
+"text": "Hold left click to swoop down\\nand get some food!"
+})
+metadata/_custom_type_script = "uid://obk0gl5ybof4"
