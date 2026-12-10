@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://h3nwwmfhmixq"]
+
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="1_0imlv"]
+[ext_resource type="PackedScene" uid="uid://btvvf6bipjsla" path="res://modules/food/coconut.tscn" id="1_da128"]
+
+[resource]
+script = ExtResource("1_0imlv")
+name = "Coconut"
+scene = ExtResource("1_da128")
+height_mode = 1
+fail_height = 1.0
+random_rotate = true
+metadata/_custom_type_script = "uid://obk0gl5ybof4"
