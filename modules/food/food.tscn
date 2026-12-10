@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pyfvd0t0gpm3"]
 
 [ext_resource type="Script" uid="uid://bl5edptlns2fq" path="res://modules/food/food.gd" id="2_food"]
-[ext_resource type="PackedScene" uid="uid://1inu65wincmb" path="res://modules/food/eat_particles.tscn" id="2_mqqi4"]
+[ext_resource type="PackedScene" uid="uid://1inu65wincmb" path="res://modules/food/bush_eat_particles.tscn" id="2_mqqi4"]
 [ext_resource type="PackedScene" uid="uid://cajnj4a1ulhrh" path="res://assets/models/berries.glb" id="2_unnto"]
 [ext_resource type="PackedScene" uid="uid://q3v01o57h3b1" path="res://assets/models/bare_bush.glb" id="3_mqqi4"]
 

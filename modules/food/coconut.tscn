@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://btvvf6bipjsla"]
+
+[ext_resource type="PackedScene" uid="uid://bp0iodus8nkqt" path="res://assets/models/coconut.glb" id="1_hqyw0"]
+[ext_resource type="Script" uid="uid://bl5edptlns2fq" path="res://modules/food/food.gd" id="2_wnl6q"]
+[ext_resource type="PackedScene" uid="uid://cn0jj17qi3uss" path="res://modules/food/coconut_eat_particles.tscn" id="3_fnxa1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pe8da"]
+
+[node name="coconut" unique_id=394415416 node_paths=PackedStringArray("edible_parts") instance=ExtResource("1_hqyw0")]
+script = ExtResource("2_wnl6q")
+eat_particles = ExtResource("3_fnxa1")
+edible_parts = [NodePath(".")]
+consume_all = true
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=1985379930]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=23599526]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, 0, 0)
+shape = SubResource("SphereShape3D_pe8da")

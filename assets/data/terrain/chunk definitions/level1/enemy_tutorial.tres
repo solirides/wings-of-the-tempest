@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="ChunkDefinition" format=3]
+[gd_resource type="Resource" script_class="ChunkDefinition" format=3 uid="uid://deagrqyfi51kr"]
 
-[ext_resource type="Script" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_0o1lc"]
-[ext_resource type="Resource" path="res://assets/data/terrain/objects/tree_cluster_large.tres" id="2_lk3jt"]
-[ext_resource type="Resource" path="res://assets/data/terrain/objects/hawk_circle.tres" id="3_cjpsv"]
-[ext_resource type="Script" path="res://modules/terrain/generator/chunk_definition.gd" id="3_muy6u"]
-[ext_resource type="Script" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="4_cjpsv"]
-[ext_resource type="Resource" path="res://assets/data/terrain/objects/hunter.tres" id="4_mwvpr"]
-[ext_resource type="Resource" path="res://assets/data/terrain/objects/enemy_prompt.tres" id="5_sulqo"]
+[ext_resource type="Script" uid="uid://bh87rke3owanb" path="res://modules/terrain/generator/chunk_object_data.gd" id="1_0o1lc"]
+[ext_resource type="Resource" uid="uid://cugras5u8c2ht" path="res://assets/data/terrain/objects/tree_cluster_large.tres" id="2_lk3jt"]
+[ext_resource type="Resource" uid="uid://cpopvjrd08oqc" path="res://assets/data/terrain/objects/hawk_circle.tres" id="3_cjpsv"]
+[ext_resource type="Script" uid="uid://cks7psb1tg0ob" path="res://modules/terrain/generator/chunk_definition.gd" id="3_muy6u"]
+[ext_resource type="Script" uid="uid://hn4a0fyr272r" path="res://modules/terrain/generator/chunk_terrain_object.gd" id="4_cjpsv"]
+[ext_resource type="Resource" uid="uid://c7rxv5uhw0cm1" path="res://assets/data/terrain/objects/hunter.tres" id="4_mwvpr"]
+[ext_resource type="Resource" uid="uid://c84dv2l1p3iy7" path="res://assets/data/terrain/objects/enemy_prompt.tres" id="5_sulqo"]
 
 [sub_resource type="Resource" id="Resource_8ttwu"]
 script = ExtResource("1_0o1lc")
