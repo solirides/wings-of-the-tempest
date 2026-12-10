@@ -44,13 +44,13 @@ seamless = true
 [resource]
 render_priority = 0
 shader = ExtResource("1_7yklh")
-shader_parameter/water_color_0 = Color(0.32202318, 0.616176, 0.6702891, 1)
+shader_parameter/water_color_0 = Color(0.32156864, 0.6156863, 0.67058825, 1)
 shader_parameter/water_color_1 = Color(0.19325125, 0.3166927, 0.4457115, 1)
 shader_parameter/water_noise_0 = SubResource("NoiseTexture2D_fcyn5")
 shader_parameter/water_noise_speed_0 = Vector2(0.03, 0.03)
 shader_parameter/water_noise_1 = SubResource("NoiseTexture2D_8o4qw")
 shader_parameter/water_noise_speed_1 = Vector2(-0.01, -0.01)
-shader_parameter/foam_color = Color(0.697, 0.85, 0.82195, 1)
+shader_parameter/foam_color = Color(0.69803923, 0.8509804, 0.8235294, 1)
 shader_parameter/foam_noise = SubResource("NoiseTexture2D_6veul")
 shader_parameter/foam_noise_speed = Vector2(0.001, -0.001)
 shader_parameter/wave_amplitude_0 = 3.0

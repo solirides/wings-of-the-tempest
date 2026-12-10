@@ -105,7 +105,17 @@ func _physics_process(delta: float) -> void:
 		if properties.flock_state != BoidProperties.FLOCK_STATE.SWOOPING:
 			boid_movement(delta)
 
-func _on_food_detector_area_entered(area: Area3D) -> void:
+func _on_food_detector_area_entered( area: Area3D ) -> void:
+	
+	print( "Landed on something consumable" );
+	
+	# Do water too
+	if area.is_in_group( "water" ):
+		flock.give_proportional_hydration( 1, 0.5 );
+		%WaterSplashParticles.emitting = true;
+		print( "Landed in water" );
+		return;
+	
 	# Area3D is a child of the Food root node
 	if area.get_parent() is not Food:
 		return

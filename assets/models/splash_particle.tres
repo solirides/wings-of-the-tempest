@@ -1,0 +1,13 @@
+[gd_resource type="QuadMesh" format=3 uid="uid://cirfis5bgq6xs"]
+
+[ext_resource type="Texture2D" uid="uid://dohjkrlelof40" path="res://assets/textures/water splash.png" id="1_n0ipq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vevjg"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_n0ipq")
+
+[resource]
+material = SubResource("StandardMaterial3D_vevjg")

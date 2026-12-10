@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChunkObject" format=3 uid="uid://dru4ba2kumqyx"]
+
+[ext_resource type="PackedScene" uid="uid://pukeo4g1ysu5" path="res://modules/objects/props/beach_shells/clam.tscn" id="1_m3nm0"]
+[ext_resource type="Script" uid="uid://obk0gl5ybof4" path="res://modules/terrain/generator/chunk_object.gd" id="2_rgmyy"]
+
+[resource]
+script = ExtResource("2_rgmyy")
+name = "Shell"
+scene = ExtResource("1_m3nm0")
+height_mode = 1
+fail_height = 0.5
+random_rotate = true
+metadata/_custom_type_script = "uid://obk0gl5ybof4"
