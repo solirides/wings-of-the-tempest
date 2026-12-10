@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ChunkTerrainHeightMap" format=3 uid="uid://ubms0ox60udt"]
+
+[ext_resource type="Script" uid="uid://d02su4ajc4ibg" path="res://modules/terrain/generator/chunk_terrain_heightmap.gd" id="1_fo8qj"]
+
+[resource]
+script = ExtResource("1_fo8qj")
+operation = 1
+size = Vector3i(17, 17, 17)
+entry = "00000000000000000
+99999999999999999
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+zzzzzzzzzzzzzzzzz
+99999999999999999
+00000000000000000"
+metadata/_custom_type_script = "uid://d02su4ajc4ibg"
