@@ -81,6 +81,7 @@ var camera_velocity: Vector3:
 	get: return Global.camera.camera_velocity if (Global.camera and is_instance_valid(Global.camera)) else Vector3.ZERO
 
 var death_particles = preload("res://modules/flock/death_particles.tscn")
+var attack_particles = preload("res://modules/flock/attack_particles.tscn")
 var death_queued = false
 
 # keep track of external force applied
@@ -483,4 +484,23 @@ func _on_body_entered(body: Node) -> void:
 		if attack_cooldown_timer.is_stopped():
 			body.take_damage(20)
 			attack_cooldown_timer.start(properties.attack_cooldown)
+			_display_attack_particles(body.global_position)
 			print("boid attacks enemy")
+	
+	# This will only work for physics bodies, not areas
+	if body.is_in_group("water"):
+		# refill hydration
+		flock.give_proportional_hydration(1, 0.2)
+
+func _display_attack_particles(pos: Vector3):
+	var instance = attack_particles.instantiate()
+	get_tree().root.add_child(instance)
+	instance.global_position = pos
+	instance.start_animation()
+	
+	#var tween = get_tree().create_tween()
+	#tween.tween_property(self, "scale", Vector3.ONE * 1.2, 0.3)
+	#tween.tween_property(self, "scale", Vector3.ONE, 0.5)
+	#tween.tween_callback(queue_free)
+	
+	

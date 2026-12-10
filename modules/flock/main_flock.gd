@@ -177,5 +177,6 @@ func _input(event: InputEvent) -> void:
 			
 			Global.camera.fov_effect.zoom_pulse(-1.5, 0.4, 2)
 	
-#	if event.is_action_pressed("debug_1"):
-#		teleport_flock(Vector3(0, 0, -200))
+	if event.is_action_pressed("debug_1"):
+		if Global.dev_mode:
+			teleport_flock(get_center_of_mass(all_boids) + Vector3(0, 0, -100))

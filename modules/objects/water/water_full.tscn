@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dfmxbametk007"]
+[gd_scene format=3 uid="uid://wb8dcsqpemsb"]
 
 [ext_resource type="Script" uid="uid://ohoxs1napb76" path="res://modules/objects/water/water_full.gd" id="1_18as3"]
 [ext_resource type="Material" uid="uid://dqyaehig55r4b" path="res://assets/materials/toon_water_material.tres" id="2_kieyg"]

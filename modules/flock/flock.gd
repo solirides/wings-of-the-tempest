@@ -268,6 +268,8 @@ func get_center_of_mass(nodes: Array = boids) -> Vector3:
 	
 	var total_position := Vector3.ZERO
 	for n in nodes:
+		if !is_instance_valid(n):
+			continue
 		total_position += n.global_position
 		
 	return total_position / float(nodes.size())
@@ -278,9 +280,10 @@ func _on_boid_death(boid: Node, pos: Vector3):
 
 func remove_boid(boid: Boid):
 	#print(len(all_boids))
+	#print("removed boid %s from flock %s " % [boid, self])
 	boids.erase(boid)
 	all_boids.erase(boid)
-	#print(len(all_boids))
+	print(len(all_boids))
 	#print("%s removed from %s" % [boid, boids])
 	#print("%s removed from %s" % [boid, all_boids])
 
