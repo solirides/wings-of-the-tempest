@@ -57,6 +57,7 @@ cursor = NodePath("Cursor")
 [node name="groundRayDOWN" type="RayCast3D" parent="SubFlock" unique_id=622253004]
 
 [node name="Cursor" type="Node3D" parent="SubFlock" unique_id=1798828967]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubFlock/Cursor" unique_id=2055668449]
 mesh = SubResource("CylinderMesh_6lmcw")
