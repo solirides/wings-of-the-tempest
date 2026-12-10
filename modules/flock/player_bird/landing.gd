@@ -59,11 +59,14 @@ func _physics_process(delta: float) -> void:
 			rising(delta)
 
 func landing(delta: float) -> void:
+	var euler := boid.global_basis.get_euler()
+	euler.x = 0.0
+	var reference_basis = Basis.from_euler(euler)
 	var target_pitch_rad : float = deg_to_rad(boid.properties.landing_angle)
-	var original_angle : Basis = boid.global_basis
-	
-	var new_rotation: = rotation.rotated( original_angle.x.normalized(), -target_pitch_rad );
-	rotation = rotation.move_toward( new_rotation, boid.properties.rotation_smoothness.value * delta );
+	var target_basis : Basis = reference_basis * Basis(Vector3.RIGHT, -target_pitch_rad)
+
+	var weight = clampf(boid.properties.rotation_smoothness.value * delta, 0.0, 1.0)
+	boid.global_basis = boid.global_basis.slerp(target_basis, weight).orthonormalized()
 	
 	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
 	#boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
@@ -75,6 +78,11 @@ func landing(delta: float) -> void:
 	var terrain_height = touch_grass() 
 	if boid.global_position.y <= (terrain_height + 0.1):
 		current_state = STATE.LANDED
+	
+	#print("landing forward_dir %s " % forward_dir)
+	#print("landing terrain_height %s " % terrain_height)
+	#print("landing boid.global_position.y %s " % boid.global_position.y)
+	
 	
 func rising(delta: float) -> void:
 	var target_pitch_rad : float = deg_to_rad(45)
