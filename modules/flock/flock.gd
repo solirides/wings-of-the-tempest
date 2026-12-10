@@ -26,6 +26,8 @@ class_name Flock
 @export var boid_properties: BoidProperties = BoidProperties.new()
 @export var cursor_edge_margin: float = 12.0
 
+@export var scatter_speed_bonus: float = 2.5
+@export var scatter_hunger_penalty: float = 2.5
 # only boids with movement controlled by the main flock, not subflocks
 var boids: Array[Boid] = []
 var flock_goal: Vector3
@@ -43,6 +45,8 @@ const WATER_CAPACITY: float = 100.0
 var hydration = WATER_CAPACITY
 
 var hunger_modifier: StatModifier = StatModifier.new("hunger_penalty", 1, StatModifier.ModifierType.MULTIPLY)
+var scatter_modifier: StatModifier = StatModifier.new("scatter_bonus", 1, StatModifier.ModifierType.MULTIPLY)
+
 
 # Getter functions for water, one retrieves the exact water and the other
 # retrieves the percent of the water capacity the flock is currently at
@@ -86,7 +90,8 @@ func check_hydration_status() -> void:
 func _ready() -> void:
 	global_position.y = boid_properties.flockMaxHeight
 	boid_properties.speed.add_modifier(hunger_modifier) 
-	
+	boid_properties.speed.add_modifier(scatter_modifier) 
+
 
 #Use this to handle any button presses which would change the state of the boids... for now, I'm thinking scatter mode and landing
 func _unhandled_input(event: InputEvent) -> void:
@@ -102,6 +107,8 @@ func handle_repel_request(state: bool = (boid_properties.flock_state != BoidProp
 		if boid_properties.flock_state == BoidProperties.FLOCK_STATE.SCATTERING:
 			return
 		boid_properties.flock_state = BoidProperties.FLOCK_STATE.SCATTERING
+		boid_properties.speed.change_modifier("scatter bonus", scatter_speed_bonus)
+		starve_rate *= scatter_hunger_penalty;
 		Global.camera.shaders.change_vignette_color(Color(1,1,1,1))
 		Global.camera.shaders.enable_vignette(true)
 	else:
@@ -112,6 +119,8 @@ func handle_repel_request(state: bool = (boid_properties.flock_state != BoidProp
 		#boid_properties.flee_timer = 0.0
 		boid_properties.flee_direction = Vector3.ZERO
 		boid_properties.flock_state = BoidProperties.FLOCK_STATE.FLYING
+		boid_properties.speed.change_modifier("scatter bonus", 1/scatter_speed_bonus)
+		starve_rate /= scatter_hunger_penalty;
 		
 		Global.camera.shaders.enable_vignette(false)
 		
