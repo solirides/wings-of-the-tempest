@@ -110,7 +110,7 @@ func _on_food_detector_area_entered( area: Area3D ) -> void:
 	
 	# Do water too
 	if area.is_in_group( "water" ):
-		flock.give_proportional_hydration( 1, 0.02 );
+		flock.give_proportional_hydration( 1, 0.5 );
 		%WaterSplashParticles.emitting = true;
 		print( "Landed in water" );
 		return;
