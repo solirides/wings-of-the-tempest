@@ -8,7 +8,11 @@ extends Enemy
 
 # How fast the seagull moves around the circle, in radians per second
 @export var circle_speed: float = 1.0
-@export var wander_range: float = 10
+@export var wander_range: float = 1
+
+
+@export var rotation_speed = 10
+
 # The center point the seagull circles around
 var circle_target: Vector3 = Vector3.ZERO
 var speed_multiplier = 1
@@ -31,6 +35,11 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	linear_velocity = linear_velocity.lerp(steering * movement_speed, delta)
 	linear_velocity = linear_velocity.limit_length(movement_speed)
+	
+	if linear_velocity.length_squared() > 0.001:
+		var target_basis := Basis.looking_at(linear_velocity.normalized(), Vector3.UP)
+		var weight := 1.0 - exp(-rotation_speed * delta)
+		global_basis = global_basis.slerp(target_basis, weight).orthonormalized()
 
 func try_attack() -> bool:
 	if target:

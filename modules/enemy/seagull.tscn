@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bg0irjak7ea1e" path="res://modules/enemy/seagull.gd" id="1_fdf45"]
 [ext_resource type="PackedScene" uid="uid://dc0rxojf0sbg6" path="res://assets/models/seagull.glb" id="2_g6q66"]
+[ext_resource type="Script" uid="uid://tgjwfd2oshcy" path="res://modules/global/anim_player.gd" id="3_7q73s"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6olrb"]
 
@@ -15,6 +16,7 @@ size = Vector3(3.0732422, 1.2957764, 2.4730835)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
 collision_mask = 18
 axis_lock_linear_y = true
+axis_lock_angular_x = true
 axis_lock_angular_y = true
 script = ExtResource("1_fdf45")
 wander_timer = NodePath("Wander")
@@ -32,11 +34,16 @@ surface_material_override/0 = SubResource("StandardMaterial3D_07510")
 wait_time = 4.0
 one_shot = true
 
-[node name="seagull" parent="." unique_id=285413273 instance=ExtResource("2_g6q66")]
+[node name="seagull" parent="." unique_id=285413273 node_paths=PackedStringArray("anim_player") instance=ExtResource("2_g6q66")]
 transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+script = ExtResource("3_7q73s")
+anim_player = NodePath("AnimationPlayer")
+anim_name = "fly"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785116294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14788818, 0.0011901855)
 shape = SubResource("BoxShape3D_6lmcw")
 
 [connection signal="timeout" from="Wander" to="." method="_on_wander_timeout"]
+
+[editable path="seagull"]
