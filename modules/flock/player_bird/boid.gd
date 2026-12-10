@@ -441,12 +441,24 @@ func transfer_to_flock(new_flock: Flock):
 
 func debug_flock_display(flock: Flock):
 	# for debug
-	$Label3D.text = str(flock)
-	var random = RandomNumberGenerator.new()
-	random.seed = flock.get_instance_id()
-	$MeshInstance3D.mesh = $MeshInstance3D.mesh.duplicate()
-	$MeshInstance3D.mesh.material = $MeshInstance3D.mesh.material.duplicate()
-	$MeshInstance3D.mesh.material.albedo_color = Color.from_hsv(random.randf(), 0.5, 1.0)
+	var dot_mesh = $MeshInstance3D
+	var label = $Label3D
+	
+	#var display = true
+	if flock == Global.flock:
+		#display = false
+		dot_mesh.visible = false
+	else:
+		dot_mesh.visible = true
+		label.text = str(flock)
+		var random = RandomNumberGenerator.new()
+		random.seed = flock.get_instance_id()
+		
+		#dot_mesh.mesh = dot_mesh.mesh.duplicate()
+		#dot_mesh.mesh.material = dot_mesh.mesh.material.duplicate()
+		var material = ORMMaterial3D.new()
+		material.albedo_color = Color.from_hsv(random.randf(), 0.5, 1.0)
+		dot_mesh.set_surface_override_material(0, material)
 	
 	
 

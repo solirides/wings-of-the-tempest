@@ -2,17 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b12pbyggfvd45" path="res://modules/flock/player_bird/boid.gd" id="1_25rpd"]
 [ext_resource type="PackedScene" uid="uid://b6gylk13xq7rl" path="res://assets/models/bird_v1.2.glb" id="2_eylny"]
+[ext_resource type="ArrayMesh" uid="uid://batljc08k3mg8" path="res://assets/models/indicator.obj" id="2_tys77"]
 [ext_resource type="Script" uid="uid://tgjwfd2oshcy" path="res://modules/global/anim_player.gd" id="3_wnlco"]
 [ext_resource type="Script" uid="uid://p6m5px3ayr8v" path="res://modules/flock/player_bird/landing.gd" id="5_wnlco"]
 [ext_resource type="Texture2D" uid="uid://b1ljh7obo1kba" path="res://assets/textures/calebhat.png" id="5_wp010"]
 [ext_resource type="Script" uid="uid://dqutplhxm5yfs" path="res://modules/flock/player_bird/hat.gd" id="6_wp010"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eylny"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_lqu4f"]
-material = SubResource("StandardMaterial3D_eylny")
-radius = 0.2
-height = 0.4
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ppj06"]
 radius = 0.4
@@ -38,8 +32,8 @@ max_contacts_reported = 2
 script = ExtResource("1_25rpd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=801781277]
-transform = Transform3D(-3.4577672e-09, -0.0791045, 0.99686635, 1, -4.371139e-08, -2.220446e-16, 4.3574413e-08, 0.99686635, 0.0791045, 0, 0.40833855, 0)
-mesh = SubResource("SphereMesh_lqu4f")
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.40833855, 0)
+mesh = ExtResource("2_tys77")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1304606213]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
@@ -68,6 +62,7 @@ script = ExtResource("5_wnlco")
 
 [node name="WindIndicator" type="MeshInstance3D" parent="." unique_id=56256316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76406133, 0)
+visible = false
 mesh = SubResource("PrismMesh_6lmcw")
 surface_material_override/0 = SubResource("StandardMaterial3D_wnlco")
 
