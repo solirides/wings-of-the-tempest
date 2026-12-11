@@ -1,7 +1,7 @@
 extends Node3D
 class_name Level
 
-@export_file( "*.tscn" ) var next_level: String = "res://scenes/levels/";
+@export var next_level: PackedScene;
 
 func _ready() -> void:
 	Global.world = self;

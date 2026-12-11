@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bb71fih2omdc8"]
 
 [ext_resource type="Script" uid="uid://4kq8akwlf2yl" path="res://modules/global/level.gd" id="1_excbq"]
+[ext_resource type="PackedScene" uid="uid://by505pfqysa51" path="res://scenes/levels/level_2.tscn" id="2_dnkej"]
 [ext_resource type="PackedScene" uid="uid://geh1ds7gqhgf" path="res://modules/hud/hud.tscn" id="2_iav0o"]
 [ext_resource type="Script" uid="uid://dix41rhkmpueh" path="res://modules/global/ambient_audio.gd" id="3_dnkej"]
 [ext_resource type="Script" uid="uid://bt145qipdjfhd" path="res://modules/terrain/generator/chunk_generator.gd" id="4_mm8aj"]
@@ -201,7 +202,7 @@ plane = Plane(-1, 0, 0, 0)
 
 [node name="Level" type="Node3D" unique_id=1031030702]
 script = ExtResource("1_excbq")
-next_level = "uid://by505pfqysa51"
+next_level = ExtResource("2_dnkej")
 metadata/_custom_type_script = "uid://4kq8akwlf2yl"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1513656914]

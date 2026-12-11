@@ -5,7 +5,7 @@ func _ready() -> void:
 	self.visible = false
 	
 	await Global.main_nodes_ready;
-	%NextLevel.disabled = not FileAccess.file_exists( Global.world.next_level );
+	%NextLevel.disabled = Global.world.next_level == null;
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -24,5 +24,5 @@ func _quit_to_menu() -> void:
 
 func _next_level() -> void:
 	Global.hunger_icon_index += 1
-	Global.start_scene_change( Global.world.next_level );
+	Global.start_scene_change_nofile( Global.world.next_level );
 	

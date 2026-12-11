@@ -199,7 +199,7 @@ plane = Plane(1, 0, 0, 0)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_do3hi"]
 plane = Plane(-1, 0, 0, 0)
 
-[node name="Level3" type="Node3D" unique_id=1031030702]
+[node name="Level2" type="Node3D" unique_id=1031030702]
 script = ExtResource("1_f8lqa")
 metadata/_custom_type_script = "uid://4kq8akwlf2yl"
 

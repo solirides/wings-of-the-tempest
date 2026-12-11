@@ -116,6 +116,9 @@ func start_scene_change(scene:String):
 	$TransitionScreen.await_scene_change(scene)
 	#pause_gameplay(false)
 
+func start_scene_change_nofile( scene: PackedScene ) -> void:
+	$TransitionScreen.await_scene_change_nofile( scene );
+
 func quit_game():
 	$TransitionScreen.fade_animation(true, 0.5)
 	await get_tree().create_timer(0.5).timeout
