@@ -9,7 +9,7 @@ extends HBoxContainer
 var current_index: int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	current_index = 0
+	current_index = Global.hunger_icon_index
 	icon.texture = icon_textures[current_index]
 	bar.texture_progress = bar_textures[current_index]
 

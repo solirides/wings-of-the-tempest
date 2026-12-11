@@ -23,8 +23,8 @@ func update_stats():
 
 func _quit_to_menu() -> void:
 	Global.start_scene_change( "res://scenes/main_menu/main_menu.tscn" );
-	hunger_container.next_icon()
 
 func _next_level() -> void:
+	Global.hunger_icon_index += 1
 	Global.start_scene_change( Global.world.next_level );
 	
