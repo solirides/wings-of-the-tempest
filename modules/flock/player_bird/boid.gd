@@ -479,7 +479,8 @@ func debug_wind_display(wind_force: Vector3):
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Enemy and properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING:
+	if (body is Enemy and properties.flock_state == BoidProperties.FLOCK_STATE.SWOOPING \
+	and flock.hydration > 0):
 		# deal damage to the enemy
 		if attack_cooldown_timer.is_stopped():
 			body.take_damage(20)
