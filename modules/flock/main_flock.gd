@@ -62,6 +62,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super(delta)
 	
+	var hydration_alpha = (1 - (hydration / WATER_CAPACITY)) * 0.6
+	#print(hydration_alpha)
+	Global.camera.shaders.change_hydration_vignette_alpha(hydration_alpha)
+	
 	if all_boids.size() == 0:
 		print("game over")
 		Global.game_over()

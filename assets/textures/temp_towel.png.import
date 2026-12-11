@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjouiucfwd26x"
 path.s3tc="res://.godot/imported/temp_towel.png-2ae9403a1c5464db5b962259d4130859.s3tc.ctex"
+path.etc2="res://.godot/imported/temp_towel.png-2ae9403a1c5464db5b962259d4130859.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/temp_towel.png"
-dest_files=["res://.godot/imported/temp_towel.png-2ae9403a1c5464db5b962259d4130859.s3tc.ctex"]
+dest_files=["res://.godot/imported/temp_towel.png-2ae9403a1c5464db5b962259d4130859.s3tc.ctex", "res://.godot/imported/temp_towel.png-2ae9403a1c5464db5b962259d4130859.etc2.ctex"]
 
 [params]
 
