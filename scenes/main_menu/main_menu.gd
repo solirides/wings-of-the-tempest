@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 
 func _on_start_pressed() -> void:
 	Audio.play_sfx_track("test_sound_1")
+	Global.hunger_icon_index = 0
 	Global.start_scene_change("res://scenes/levels/level_1.tscn")
 
 
