@@ -4,7 +4,7 @@ extends Node
 # res://modules/global/global.tscn
 
 # enable dev_mode in editor
-var dev_mode = true #OS.is_debug_build()
+var dev_mode = false #OS.is_debug_build()
 
 # Scoring system
 var score: int = 0
@@ -68,7 +68,6 @@ func check_ready_nodes():
 		print("All main nodes are ready")
 		main_nodes_ready.emit()
 		ready_emitted = true
-	
 
 
 func _on_scene_changed():
