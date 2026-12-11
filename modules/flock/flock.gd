@@ -27,8 +27,8 @@ class_name Flock
 @export var boid_properties: BoidProperties = BoidProperties.new()
 @export var cursor_edge_margin: float = 12.0
 
-@export var scatter_speed_bonus: float = 2.5
-@export var scatter_hunger_penalty: float = 2.5
+@export var scatter_speed_bonus: float = 5
+@export var scatter_hunger_penalty: float = 5
 # only boids with movement controlled by the main flock, not subflocks
 var boids: Array[Boid] = []
 var flock_goal: Vector3
