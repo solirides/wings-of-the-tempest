@@ -100,8 +100,7 @@ chunk = ExtResource("9_hnewp")
 [sub_resource type="Resource" id="Resource_hnewp"]
 script = ExtResource("6_jtd2x")
 period = 4
-phase = 1
-length = 3
+phase = 3
 succeed = SubResource("Resource_8bpn7")
 
 [sub_resource type="Resource" id="Resource_7knvl"]
