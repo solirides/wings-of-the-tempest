@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cb6ulg0b8sf8g" path="res://assets/models/hawk.glb" id="11_dn3lk"]
 [ext_resource type="FontFile" uid="uid://cmchjctewv1kf" path="res://assets/fonts/Overlock/Overlock-Regular.ttf" id="11_vnpsp"]
 [ext_resource type="Script" uid="uid://dj2e77eb1bmrp" path="res://scenes/main_menu/bobbing_animation.gd" id="12_4ujhu"]
+[ext_resource type="PackedScene" uid="uid://dc0rxojf0sbg6" path="res://assets/models/seagull.glb" id="14_tfctf"]
 [ext_resource type="FontFile" uid="uid://dty6ddeqe5y2d" path="res://assets/fonts/Ephesis-Regular.ttf" id="15_4ujhu"]
 [ext_resource type="Texture2D" uid="uid://c3djl4ksyvk6v" path="res://assets/textures/UI/start_button_icon.png" id="16_0m3cs"]
 [ext_resource type="Texture2D" uid="uid://o4sua4do1h6l" path="res://assets/textures/UI/options_goose_icon.png" id="16_xac7c"]
@@ -265,6 +266,8 @@ script = ExtResource("12_4ujhu")
 amplitude = 1.3
 time_scale = 0.4
 
+[node name="seagull" parent="Node3D" unique_id=285413273 instance=ExtResource("14_tfctf")]
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1734297215]
 visible = false
 layout_mode = 1
@@ -490,4 +493,5 @@ horizontal_alignment = 1
 [connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="OptionsMenu/Back" to="." method="_on_options_back_pressed"]
 
+[editable path="Node3D/seagull"]
 [editable path="OptionsMenu"]

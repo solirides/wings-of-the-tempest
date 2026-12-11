@@ -25,9 +25,16 @@ shader_parameter/gamma = 1.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6rkpd"]
 shader = ExtResource("4_dowve")
 shader_parameter/alpha = 0.1
-shader_parameter/inner_radius = 0.825
+shader_parameter/inner_radius = 0.75
 shader_parameter/outer_radius = 1.0
 shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i1f3o"]
+shader = ExtResource("4_dowve")
+shader_parameter/alpha = 0.0
+shader_parameter/inner_radius = 0.75
+shader_parameter/outer_radius = 1.0
+shader_parameter/color = Color(0.46982503, 0.4522069, 0.8736717, 1)
 
 [node name="CameraAnchor" type="Node3D" unique_id=856289716]
 script = ExtResource("1_pf27r")
@@ -69,7 +76,17 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Vignette" type="ColorRect" parent="Camera/Shaders" unique_id=553206651]
+visible = false
 material = SubResource("ShaderMaterial_6rkpd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Vignette2" type="ColorRect" parent="Camera/Shaders" unique_id=438692118]
+material = SubResource("ShaderMaterial_i1f3o")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

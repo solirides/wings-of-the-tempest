@@ -34,6 +34,7 @@ func take_damage(damage: float, ignore_immunity_state: bool = false) -> void:
 		return
 	if (damage < 0 || health <= 0):
 		print("Invalid damage argument or health has reached zero")
+		check_heath_status()
 		return
 	#print("took damage")
 	health -= damage
@@ -43,6 +44,7 @@ func take_percent_damage(percent_damage: float) -> void:
 	if (percent_damage > 1.0 || percent_damage < 0 || health <= 0):
 		print("Invalid damage argument or health has reached zero")
 		#print("argument %s" % percent_damage)
+		check_heath_status()
 		return
 	health -= percent_damage * MAX_HEALTH
 	check_heath_status()
