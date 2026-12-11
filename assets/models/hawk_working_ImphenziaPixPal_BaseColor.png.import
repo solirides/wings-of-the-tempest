@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwsabe0vrtsb3"
 path.s3tc="res://.godot/imported/hawk_working_ImphenziaPixPal_BaseColor.png-ba8432c3193cd95741d954a4b92b8eb8.s3tc.ctex"
+path.etc2="res://.godot/imported/hawk_working_ImphenziaPixPal_BaseColor.png-ba8432c3193cd95741d954a4b92b8eb8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hawk_working_ImphenziaPixPal_BaseColor.png"
-dest_files=["res://.godot/imported/hawk_working_ImphenziaPixPal_BaseColor.png-ba8432c3193cd95741d954a4b92b8eb8.s3tc.ctex"]
+dest_files=["res://.godot/imported/hawk_working_ImphenziaPixPal_BaseColor.png-ba8432c3193cd95741d954a4b92b8eb8.s3tc.ctex", "res://.godot/imported/hawk_working_ImphenziaPixPal_BaseColor.png-ba8432c3193cd95741d954a4b92b8eb8.etc2.ctex"]
 
 [params]
 

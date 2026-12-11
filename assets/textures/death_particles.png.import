@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp0lfwurvcg6x"
 path.s3tc="res://.godot/imported/death_particles.png-2039f50402a231c084b98bd944150040.s3tc.ctex"
+path.etc2="res://.godot/imported/death_particles.png-2039f50402a231c084b98bd944150040.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/death_particles.png"
-dest_files=["res://.godot/imported/death_particles.png-2039f50402a231c084b98bd944150040.s3tc.ctex"]
+dest_files=["res://.godot/imported/death_particles.png-2039f50402a231c084b98bd944150040.s3tc.ctex", "res://.godot/imported/death_particles.png-2039f50402a231c084b98bd944150040.etc2.ctex"]
 
 [params]
 

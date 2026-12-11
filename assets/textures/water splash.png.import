@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dohjkrlelof40"
 path.s3tc="res://.godot/imported/water splash.png-e162877a1a22e8f5fd707a2b59ef8615.s3tc.ctex"
+path.etc2="res://.godot/imported/water splash.png-e162877a1a22e8f5fd707a2b59ef8615.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/water splash.png"
-dest_files=["res://.godot/imported/water splash.png-e162877a1a22e8f5fd707a2b59ef8615.s3tc.ctex"]
+dest_files=["res://.godot/imported/water splash.png-e162877a1a22e8f5fd707a2b59ef8615.s3tc.ctex", "res://.godot/imported/water splash.png-e162877a1a22e8f5fd707a2b59ef8615.etc2.ctex"]
 
 [params]
 
