@@ -180,3 +180,4 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_1"):
 		if Global.dev_mode:
 			teleport_flock(get_center_of_mass(all_boids) + Vector3(0, 0, -100))
+			hydration = 1000000

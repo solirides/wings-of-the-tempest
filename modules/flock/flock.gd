@@ -200,8 +200,10 @@ func _physics_process(delta: float) -> void:
 			flock_landed()
 		BoidProperties.FLOCK_STATE.FLYING, BoidProperties.FLOCK_STATE.SCATTERING:
 			add_hydration(-delta * water_depletion_rate)
-			boid_properties.cohesion_weight.value -= delta * coh_decrease_rate
-			boid_properties.alignment_weight.value -= delta * align_decrease_rate
+			var cohesion_mult = lerp(0.5, 1.0,  hydration / WATER_CAPACITY)
+			var alignment_mult = lerp(0.5, 1.0,  hydration / WATER_CAPACITY)
+			boid_properties.cohesion_weight.value = boid_properties.cohesion_weight.base_value * cohesion_mult
+			boid_properties.alignment_weight.value = boid_properties.alignment_weight.value * alignment_mult
 	
 	if enable_hunger_effects:
 		process_hunger(delta)
