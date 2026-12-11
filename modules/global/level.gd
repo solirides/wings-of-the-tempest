@@ -5,6 +5,7 @@ class_name Level
 
 func _ready() -> void:
 	Global.world = self;
+	Global.time_elapsed = 0;
 	ready.connect( Global.check_ready_nodes, CONNECT_ONE_SHOT );
 	Global.end_screen_triggered = false
 	# TODO: make better function for resetting the game
