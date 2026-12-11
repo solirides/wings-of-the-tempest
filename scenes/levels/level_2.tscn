@@ -199,7 +199,6 @@ plane = Plane(1, 0, 0, 0)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_do3hi"]
 plane = Plane(-1, 0, 0, 0)
 
-[node name="Level" type="Node3D" unique_id=1031030702]
 script = ExtResource("1_f8lqa")
 metadata/_custom_type_script = "uid://4kq8akwlf2yl"
 
@@ -223,16 +222,16 @@ script = ExtResource("3_nf6tq")
 metadata/_custom_type_script = "uid://dix41rhkmpueh"
 
 [node name="ChunkGenerator" type="Node3D" parent="." unique_id=74537442 node_paths=PackedStringArray("tracked_node")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -8, 64)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -8, 128)
 script = ExtResource("4_pdeij")
 tracked_node = NodePath("../Camera")
-tracking_buffer = 256.0
+tracking_buffer = 320.0
 library = ExtResource("5_nt80m")
 direction = Vector3(0, 0, -1)
 metadata/_custom_type_script = "uid://bt145qipdjfhd"
 
 [node name="Storm" parent="." unique_id=904228582 instance=ExtResource("6_405qg")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 132)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 128)
 
 [node name="Flock" parent="." unique_id=1876045196 node_paths=PackedStringArray("camera_controller") instance=ExtResource("7_jxupv")]
 camera_controller = NodePath("../Camera")

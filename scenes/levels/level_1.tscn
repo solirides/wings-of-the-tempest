@@ -224,16 +224,16 @@ script = ExtResource("3_dnkej")
 metadata/_custom_type_script = "uid://dix41rhkmpueh"
 
 [node name="ChunkGenerator" type="Node3D" parent="." unique_id=74537442 node_paths=PackedStringArray("tracked_node")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -8, 64)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -8, 128)
 script = ExtResource("4_mm8aj")
 tracked_node = NodePath("../Camera")
-tracking_buffer = 256.0
+tracking_buffer = 320.0
 library = ExtResource("5_wtwp4")
 direction = Vector3(0, 0, -1)
 metadata/_custom_type_script = "uid://bt145qipdjfhd"
 
 [node name="Storm" parent="." unique_id=904228582 instance=ExtResource("6_iwr0g")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 132)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 128)
 
 [node name="Flock" parent="." unique_id=1876045196 node_paths=PackedStringArray("camera_controller") instance=ExtResource("7_bahl2")]
 camera_controller = NodePath("../Camera")
