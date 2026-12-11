@@ -29,3 +29,9 @@ func _on_options_pressed() -> void:
 func _on_options_back_pressed() -> void:
 	$BackDrop.visible = false
 	$OptionsMenu.visible = false
+
+func _on_credits_pressed() -> void:
+	# release focus to avoid accidentally pressing the button again while the credits are playing
+	get_viewport().gui_release_focus()
+	$Credits.visible = true
+	$Credits.start_credits()

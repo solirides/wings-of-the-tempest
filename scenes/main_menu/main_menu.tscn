@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://o4sua4do1h6l" path="res://assets/textures/UI/options_goose_icon.png" id="16_xac7c"]
 [ext_resource type="PackedScene" uid="uid://3awdp2johxrd" path="res://modules/hud/options_menu.tscn" id="17_a1gy5"]
 [ext_resource type="Texture2D" uid="uid://c5muedolq2gdo" path="res://assets/textures/UI/quitbuttonicon.png" id="18_0m3cs"]
+[ext_resource type="Script" uid="uid://b6wp00o3pxxt8" path="res://scenes/main_menu/credits.gd" id="21_i7nm7"]
 
 [sub_resource type="Environment" id="Environment_6lmcw"]
 background_mode = 1
@@ -99,6 +100,14 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_6lmcw"]
 gradient = SubResource("Gradient_uqeha")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfctf"]
+bg_color = Color(0.2016, 0.25728, 0.48, 0)
+border_color = Color(0.5087868, 0.59737337, 0.6796086, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_6lmcw"]
 font = ExtResource("15_4ujhu")
@@ -347,6 +356,15 @@ offset_bottom = 71.0
 texture = ExtResource("18_0m3cs")
 expand_mode = 1
 
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=919154330]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("5_wem23")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_tfctf")
+text = "Credits!"
+alignment = 0
+
 [node name="Title" type="Label" parent="." unique_id=621752122]
 layout_mode = 1
 anchors_preset = 10
@@ -385,9 +403,91 @@ color = Color(0.100317664, 0.14562792, 0.16560552, 0.56078434)
 visible = false
 layout_mode = 1
 
+[node name="Credits" type="Control" parent="." unique_id=1276584560]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("21_i7nm7")
+
+[node name="ColorRect" type="ColorRect" parent="Credits" unique_id=56633110]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09156004, 0.08894602, 0.10410609, 1)
+
+[node name="Content" type="VBoxContainer" parent="Credits" unique_id=1452351110]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -347.5
+offset_right = 347.5
+offset_bottom = 1504.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="Credits/Content" unique_id=1112835494]
+layout_mode = 2
+text = "Wings of the Tempest"
+label_settings = SubResource("LabelSettings_6lmcw")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Credits/Content" unique_id=2110955856]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="Credits/Content" unique_id=1796237163]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 36
+bbcode_enabled = true
+text = "[b]Programming:[/b]
+Yahir
+Julia
+Daniel
+Caden
+Jaxon
+Brandon
+Joshua
+Joao Pedro
+Chris
+Matthew
+
+[b]Art/3d Modeling:[/b]
+Jaxon
+Quinn
+Dane
+Matthew
+Arturo
+Lesly
+Joshua
+
+[b]Sound Design:[/b]
+Dylan
+Joshua
+
+[b]Game Design:[/b]
+Brandon
+Dane
+Joshua
+Joao Pedro
+
+[b]Special Thanks:[/b]
+Caleb"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="OptionsMenu/Back" to="." method="_on_options_back_pressed"]
 
 [editable path="OptionsMenu"]

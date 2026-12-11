@@ -33,6 +33,9 @@ var ready_emitted = false
 
 # Health system has been moved to the flock script res://modules/flock/flock.gd
 
+#index used to move forward hunger icon on a per level basis
+var hunger_icon_index = 0
+
 # Signal that is emitted when score is updated
 signal score_modified
 

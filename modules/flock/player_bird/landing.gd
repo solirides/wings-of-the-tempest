@@ -73,8 +73,11 @@ func landing(delta: float) -> void:
 	#var new_angle : Basis = original_angle.rotated(original_angle.x.normalized(), -target_pitch_rad)
 	#boid.global_basis = boid.global_basis.slerp(new_angle, boid.properties.rotation_smoothness.value * delta)
 	
+	# Give a speed boost if hydration is not depleted
 	# force the boids to accelerate forward in the direction they face
 	var forward_dir = -boid.global_basis.z 
+	if boid.flock.hydration <= 0:
+		forward_dir = Vector3.DOWN
 	boid.global_position += forward_dir * boid.properties.speed.value * landing_speed_mult * delta
 	
 	var terrain_height = touch_grass() 
