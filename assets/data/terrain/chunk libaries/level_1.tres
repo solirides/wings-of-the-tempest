@@ -32,6 +32,16 @@ operand = 15
 succeed = SubResource("Resource_f24rf")
 metadata/_custom_type_script = "uid://bvb2f7upy448u"
 
+[sub_resource type="Resource" id="Resource_k0wkm"]
+script = ExtResource("4_jtd2x")
+chunk = ExtResource("5_mxnqw")
+
+[sub_resource type="Resource" id="Resource_25toc"]
+script = ExtResource("2_0km5h")
+operation = "Less or Equal"
+succeed = SubResource("Resource_k0wkm")
+metadata/_custom_type_script = "uid://bvb2f7upy448u"
+
 [sub_resource type="Resource" id="Resource_tjuca"]
 script = ExtResource("4_jtd2x")
 chunk = ExtResource("5_mxnqw")
@@ -152,7 +162,7 @@ metadata/_custom_type_script = "uid://q24m030qxhax"
 
 [sub_resource type="Resource" id="Resource_otp6g"]
 script = ExtResource("2_otp6g")
-children = Array[ExtResource("1_so3pr")]([SubResource("Resource_0lhw3"), SubResource("Resource_47xib"), SubResource("Resource_41qse"), SubResource("Resource_57f14"), SubResource("Resource_nmb2h"), SubResource("Resource_p45cm"), SubResource("Resource_hnewp"), SubResource("Resource_mxnqw"), SubResource("Resource_pg3t3"), SubResource("Resource_kkjly")])
+children = Array[ExtResource("1_so3pr")]([SubResource("Resource_0lhw3"), SubResource("Resource_25toc"), SubResource("Resource_47xib"), SubResource("Resource_41qse"), SubResource("Resource_57f14"), SubResource("Resource_nmb2h"), SubResource("Resource_p45cm"), SubResource("Resource_hnewp"), SubResource("Resource_mxnqw"), SubResource("Resource_pg3t3"), SubResource("Resource_kkjly")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_brxtv"]
 frequency = 0.1
